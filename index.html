@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaIosStatusBar">
   <meta name="apple-mobile-web-app-title" content="Цикл">
   <meta name="theme-color" content="#F2F2F7" id="metaThemeColor">
   <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
@@ -131,7 +131,7 @@
     html, body {
       width: 100%;
       min-height: 100%;
-      background-color: var(--bg-outer);
+      background-color: var(--bg-grouped);
       color: var(--label-primary);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
       font-size: 15px;
@@ -161,6 +161,31 @@
       flex-direction: column;
       overflow-x: hidden;
       transition: background-color 0.25s ease;
+    }
+
+    /* Стеклянное свечение в зоне статус-бара (часы и батарея) в цвет выбранной темы */
+    .ios-viewport::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: calc(18px + var(--safe-top));
+      z-index: 25;
+      pointer-events: none;
+      background: linear-gradient(
+        to bottom,
+        var(--bg-grouped) 0%,
+        var(--bg-bar) 72%,
+        transparent 100%
+      );
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000000 0%, #000000 72%, transparent 100%);
+      transition: background 0.25s ease;
     }
 
     /* ==========================================================================
@@ -2533,6 +2558,11 @@
 
     const meta = document.getElementById('metaThemeColor');
     if (meta) meta.setAttribute('content', effective === 'dark' ? '#000000' : '#F2F2F7');
+
+    const iosStatusBar = document.getElementById('metaIosStatusBar');
+    if (iosStatusBar) {
+      iosStatusBar.setAttribute('content', effective === 'dark' ? 'black-translucent' : 'default');
+    }
 
     const iconSvg = effective === 'dark'
       ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
