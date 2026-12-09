@@ -39,7 +39,7 @@
       /* Ambient Mesh Glow (проявляется сквозь Liquid Glass) */
       --glow-coral: rgba(255, 45, 85, 0.13);
       --glow-purple: rgba(175, 82, 222, 0.12);
-
+      --top-fade-bg: rgba(242, 242, 247, 0.78);
       /* iOS Typography Colors */
       --label-primary: #000000;
       --label-secondary: rgba(60, 60, 67, 0.65);
@@ -93,7 +93,7 @@
 
       --glow-coral: rgba(255, 55, 95, 0.18);
       --glow-purple: rgba(191, 90, 242, 0.16);
-
+      --top-fade-bg: rgba(0, 0, 0, 0.78);
       --label-primary: #FFFFFF;
       --label-secondary: rgba(235, 235, 245, 0.65);
       --label-tertiary: rgba(235, 235, 245, 0.35);
@@ -174,14 +174,14 @@
       width: 100%;
       max-width: 480px;
       z-index: 30;
-      padding: calc(10px + var(--safe-top)) 16px 22px;
+      padding: calc(10px + var(--safe-top)) 16px 26px;
       background: transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .ios-navbar::before {
@@ -191,24 +191,24 @@
       z-index: -1;
       background: linear-gradient(
         to bottom,
-        var(--bg-bar) 0%,
+        var(--top-fade-bg) 0%,
         var(--bg-bar) 52%,
         transparent 100%
       );
-      backdrop-filter: blur(28px) saturate(210%);
-      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
       -webkit-mask-image: linear-gradient(
         to bottom,
-        #000000 0%,
-        #000000 58%,
-        rgba(0, 0, 0, 0.45) 82%,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.72) 55%,
+        rgba(0, 0, 0, 0.25) 84%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
-        #000000 0%,
-        #000000 58%,
-        rgba(0, 0, 0, 0.45) 82%,
+        rgba(0, 0, 0, 0.95) 0%,
+        rgba(0, 0, 0, 0.72) 55%,
+        rgba(0, 0, 0, 0.25) 84%,
         transparent 100%
       );
       pointer-events: none;
