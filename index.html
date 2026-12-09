@@ -7,6 +7,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Цикл">
   <meta name="theme-color" content="#F2F2F7" id="metaThemeColor">
+  <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+  <link rel="icon" type="image/png" href="icon.png">
   <title>Цикл</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -162,7 +164,7 @@
     }
 
     /* ==========================================================================
-       IOS NAVIGATION BAR + COLLAPSING LARGE TITLE
+       IOS NAVIGATION BAR + COLLAPSING LARGE TITLE (PROGRESSIVE BLUR)
        ========================================================================== */
     .ios-navbar {
       position: fixed;
@@ -172,17 +174,44 @@
       width: 100%;
       max-width: 480px;
       z-index: 30;
-      padding: calc(10px + var(--safe-top)) 16px 10px;
-      background: var(--bg-bar);
-      backdrop-filter: blur(32px) saturate(210%);
-      -webkit-backdrop-filter: blur(32px) saturate(210%);
-      border-bottom: 0.5px solid var(--border-hairline);
+      padding: calc(10px + var(--safe-top)) 16px 22px;
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: space-between;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.22s ease;
+      transition: opacity 0.25s ease;
+    }
+
+    .ios-navbar::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to bottom,
+        var(--bg-grouped) 0%,
+        var(--bg-bar) 52%,
+        transparent 100%
+      );
+      backdrop-filter: blur(28px) saturate(210%);
+      -webkit-backdrop-filter: blur(28px) saturate(210%);
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000000 58%,
+        rgba(0, 0, 0, 0.45) 82%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        #000000 0%,
+        #000000 58%,
+        rgba(0, 0, 0, 0.45) 82%,
+        transparent 100%
+      );
+      pointer-events: none;
     }
 
     .ios-navbar.scrolled {
@@ -303,7 +332,7 @@
        ========================================================================== */
     .ios-content {
       flex: 1;
-      padding: 0 16px calc(104px + var(--safe-bottom));
+      padding: 0 16px calc(76px + max(8px, calc(var(--safe-bottom) - 14px)));
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -1241,25 +1270,25 @@
        ========================================================================== */
     .floating-tab-bar-wrap {
       position: fixed;
-      bottom: calc(12px + var(--safe-bottom));
+      bottom: max(6px, calc(var(--safe-bottom) - 18px));
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 448px;
+      width: calc(100% - 24px);
+      max-width: 452px;
       z-index: 40;
       pointer-events: none;
     }
 
     .liquid-glass-pill {
       pointer-events: auto;
-      height: 64px;
+      height: 58px;
       border-radius: var(--radius-pill);
       background: var(--bg-pill-glass);
       backdrop-filter: blur(34px) saturate(220%);
       -webkit-backdrop-filter: blur(34px) saturate(220%);
       border: 0.5px solid var(--border-glass);
       box-shadow: var(--shadow-floating-bar);
-      padding: 5px;
+      padding: 4px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       align-items: center;
@@ -1276,9 +1305,9 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       font-family: inherit;
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       letter-spacing: -0.01em;
       cursor: pointer;
@@ -1286,8 +1315,8 @@
     }
 
     .glass-tab-item svg {
-      width: 21px;
-      height: 21px;
+      width: 20px;
+      height: 20px;
       stroke-width: 1.9;
       transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -1724,7 +1753,7 @@
           </button>
           <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="importDataJson(event)">
           <button class="row-action-btn destructive" onclick="confirmClearAllData()">
-            <span id="lblBtnReset">Сбросить демо-данные и очистить записи</span>
+            <span id="lblBtnReset">Очистить все записи</span>
           </button>
         </div>
       </div>
@@ -1904,7 +1933,7 @@
         data: 'Данные',
         exportBtn: 'Экспортировать резервную копию (JSON)',
         importBtn: 'Импортировать из файла (JSON)',
-        resetBtn: 'Сбросить демо-данные и очистить записи',
+        resetBtn: 'Очистить все записи',
         exportToast: 'Файл резервной копии сохранён',
         importToast: 'Данные восстановлены',
         importErrToast: 'Неверный формат файла',
@@ -2038,7 +2067,7 @@
         data: 'Data Management',
         exportBtn: 'Export Backup (JSON)',
         importBtn: 'Import from File (JSON)',
-        resetBtn: 'Reset Demo Data & Clear All Logs',
+        resetBtn: 'Clear All Records',
         exportToast: 'Backup file saved',
         importToast: 'Data restored',
         importErrToast: 'Invalid backup file',
@@ -2172,7 +2201,7 @@
         data: 'Dane',
         exportBtn: 'Eksportuj kopię zapasową (JSON)',
         importBtn: 'Importuj z pliku (JSON)',
-        resetBtn: 'Zresetuj dane demo i wyczyść wpisy',
+        resetBtn: 'Wyczyść wszystkie wpisy',
         exportToast: 'Kopia zapasowa zapisana',
         importToast: 'Dane przywrócone',
         importErrToast: 'Nieprawidłowy format pliku',
@@ -2306,7 +2335,7 @@
         data: 'Дані',
         exportBtn: 'Експортувати резервну копію (JSON)',
         importBtn: 'Імпортувати з файлу (JSON)',
-        resetBtn: 'Скинути демо-дані та очистити записи',
+        resetBtn: 'Очистити всі записи',
         exportToast: 'Файл резервної копії збережено',
         importToast: 'Дані відновлено',
         importErrToast: 'Невірний формат файлу',
@@ -2398,7 +2427,7 @@
   const TODAY_STR = toDateStr(new Date());
 
   let state = {
-    theme: 'system',
+    theme: 'light',
     lang: 'system',
     settings: {
       autoCalc: true,
@@ -2416,42 +2445,6 @@
     bulkSelect: false
   };
 
-  function createDemoCycles() {
-    const logs = {};
-    const cycles = [
-      { start: addDays(TODAY_STR, -66), len: 5 },
-      { start: addDays(TODAY_STR, -38), len: 5 },
-      { start: addDays(TODAY_STR, -10), len: 5 }
-    ];
-
-    cycles.forEach((c, index) => {
-      for (let i = 0; i < c.len; i++) {
-        const d = addDays(c.start, i);
-        logs[d] = {
-          isPeriod: true,
-          flow: i === 0 ? 'medium' : (i === 1 || i === 2) ? 'heavy' : i === 3 ? 'light' : 'spotting',
-          symptoms: i === 0 ? ['cramps', 'fatigue'] : i === 1 ? ['cramps', 'lower_back'] : [],
-          mood: i === 0 ? 'irritable' : 'calm',
-          intimacy: [],
-          meds: i === 0 && index === 2 ? ['painkiller'] : [],
-          note: ''
-        };
-      }
-      const pmsDay = addDays(c.start, -2);
-      logs[pmsDay] = {
-        isPeriod: false,
-        flow: 'none',
-        symptoms: ['breasts', 'bloating'],
-        mood: 'anxious',
-        intimacy: [],
-        meds: ['iron_mag'],
-        note: ''
-      };
-    });
-
-    return logs;
-  }
-
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -2459,7 +2452,7 @@
         const parsed = JSON.parse(raw);
         if (parsed && typeof parsed === 'object') {
           state = {
-            theme: parsed.theme || 'system',
+            theme: parsed.theme || 'light',
             lang: parsed.lang || 'system',
             settings: {
               autoCalc: parsed.settings?.autoCalc !== undefined ? parsed.settings.autoCalc : true,
@@ -2474,7 +2467,7 @@
     } catch (err) {
       console.error('Ошибка загрузки:', err);
     }
-    state.logs = createDemoCycles();
+    state.logs = {};
     saveState();
   }
 
@@ -3198,7 +3191,7 @@
         return `
           <div class="history-bar-row">
             <div class="history-bar-meta">
-              <span class="history-dates">${formatLocalizedLong(ep.start)} — ${formatLocalizedShort(ep.end)}</span>
+              <span class="history-dates">${formatLocalizedShort(ep.start)} — ${formatLocalizedShort(ep.end)}</span>
               <span class="history-len">${lenText}</span>
             </div>
             <div class="history-track">
