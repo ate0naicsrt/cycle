@@ -1,0 +1,3412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Цикл">
+  <meta name="theme-color" content="#F2F2F7" id="metaThemeColor">
+  <title>Цикл</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       APPLE HEALTH & iOS 26/27 LIQUID GLASS DESIGN SYSTEM
+       ========================================================================== */
+    :root {
+      /* iOS System Light Palette */
+      --bg-outer: #E5E5EA;
+      --bg-grouped: #F2F2F7;
+      --bg-card: rgba(255, 255, 255, 0.72);
+      --bg-card-glass: rgba(255, 255, 255, 0.78);
+      --bg-fill: rgba(120, 120, 128, 0.12);
+      --bg-fill-secondary: rgba(120, 120, 128, 0.08);
+      --bg-bar: rgba(242, 242, 247, 0.68);
+      --bg-pill-glass: rgba(255, 255, 255, 0.66);
+      --bg-active-glass: rgba(255, 255, 255, 0.92);
+
+      /* Refractive Glass Rim & Specular Highlights */
+      --border-hairline: rgba(60, 60, 67, 0.12);
+      --border-glass: rgba(255, 255, 255, 0.92);
+      --glass-rim: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95), inset 0 -0.5px 0 0 rgba(60, 60, 67, 0.08);
+      --shadow-card: 0 8px 28px rgba(0, 0, 0, 0.045), 0 1px 3px rgba(0, 0, 0, 0.02), var(--glass-rim);
+      --shadow-floating-bar: 0 14px 38px rgba(0, 0, 0, 0.14), 0 2px 8px rgba(0, 0, 0, 0.05), inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.98);
+
+      /* Ambient Mesh Glow (проявляется сквозь Liquid Glass) */
+      --glow-coral: rgba(255, 45, 85, 0.11);
+      --glow-purple: rgba(175, 82, 222, 0.10);
+
+      /* iOS Typography Colors */
+      --label-primary: #000000;
+      --label-secondary: rgba(60, 60, 67, 0.65);
+      --label-tertiary: rgba(60, 60, 67, 0.38);
+
+      /* Apple Health Cycle Tracking Semantic Colors */
+      --ios-coral: #FF2D55;
+      --ios-coral-soft: rgba(255, 45, 85, 0.12);
+      --ios-coral-glow: rgba(255, 45, 85, 0.25);
+
+      --ios-purple: #AF52DE;
+      --ios-purple-soft: rgba(175, 82, 222, 0.12);
+
+      --ios-indigo: #5856D6;
+      --ios-indigo-soft: rgba(88, 86, 214, 0.12);
+
+      --ios-green: #34C759;
+      --ios-green-soft: rgba(52, 199, 89, 0.13);
+
+      --ios-orange: #FF9500;
+      --ios-orange-soft: rgba(255, 149, 0, 0.13);
+
+      --ios-blue: #007AFF;
+      --ios-red: #FF3B30;
+
+      /* Squircle & Layout Metrics */
+      --radius-card: 24px;
+      --radius-row: 16px;
+      --radius-pill: 999px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="dark"] {
+      /* iOS System OLED Dark Palette */
+      --bg-outer: #000000;
+      --bg-grouped: #000000;
+      --bg-card: rgba(28, 28, 30, 0.68);
+      --bg-card-glass: rgba(30, 30, 34, 0.74);
+      --bg-fill: rgba(120, 120, 128, 0.24);
+      --bg-fill-secondary: rgba(120, 120, 128, 0.16);
+      --bg-bar: rgba(18, 18, 20, 0.66);
+      --bg-pill-glass: rgba(34, 34, 38, 0.66);
+      --bg-active-glass: rgba(62, 62, 68, 0.85);
+
+      --border-hairline: rgba(84, 84, 88, 0.36);
+      --border-glass: rgba(255, 255, 255, 0.18);
+      --glass-rim: inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.22), inset 0 -0.5px 0 0 rgba(255, 255, 255, 0.06);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.52), var(--glass-rim);
+      --shadow-floating-bar: 0 16px 40px rgba(0, 0, 0, 0.78), inset 0 1px 0.5px 0 rgba(255, 255, 255, 0.28);
+
+      --glow-coral: rgba(255, 55, 95, 0.16);
+      --glow-purple: rgba(191, 90, 242, 0.14);
+
+      --label-primary: #FFFFFF;
+      --label-secondary: rgba(235, 235, 245, 0.65);
+      --label-tertiary: rgba(235, 235, 245, 0.35);
+
+      --ios-coral: #FF375F;
+      --ios-coral-soft: rgba(255, 55, 95, 0.18);
+      --ios-coral-glow: rgba(255, 55, 95, 0.32);
+
+      --ios-purple: #BF5AF2;
+      --ios-purple-soft: rgba(191, 90, 242, 0.18);
+
+      --ios-indigo: #5E5CE6;
+      --ios-indigo-soft: rgba(94, 92, 230, 0.18);
+
+      --ios-green: #30D158;
+      --ios-green-soft: rgba(48, 209, 88, 0.18);
+
+      --ios-orange: #FF9F0A;
+      --ios-orange-soft: rgba(255, 159, 10, 0.18);
+
+      --ios-blue: #0A84FF;
+      --ios-red: #FF453A;
+    }
+
+    /* ==========================================================================
+       БАЗОВАЯ ТИПОГРАФИКА И КОНТЕЙНЕР IPHONE
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-outer);
+      color: var(--label-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      letter-spacing: -0.012em;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .ios-viewport {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-grouped);
+      background-image:
+        radial-gradient(circle at 15% 12%, var(--glow-coral) 0%, transparent 45%),
+        radial-gradient(circle at 88% 28%, var(--glow-purple) 0%, transparent 48%),
+        radial-gradient(circle at 50% 82%, var(--glow-coral) 0%, transparent 50%);
+      background-attachment: fixed;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.25s ease;
+    }
+
+    /* ==========================================================================
+       IOS NAVIGATION BAR + COLLAPSING LARGE TITLE
+       ========================================================================== */
+    .ios-navbar {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 30;
+      padding: calc(10px + var(--safe-top)) 16px 10px;
+      background: var(--bg-bar);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border-bottom: 0.5px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .ios-navbar.scrolled {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .nav-left-slot {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 72px;
+    }
+
+    .nav-center-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-right-slot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      min-width: 72px;
+    }
+
+    .ios-glass-circle-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 0.5px solid var(--border-glass);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06), var(--glass-rim);
+      color: var(--label-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    }
+
+    .ios-glass-circle-btn:active {
+      transform: scale(0.9);
+    }
+
+    .ios-today-pill-btn {
+      height: 32px;
+      padding: 0 13px;
+      border-radius: var(--radius-pill);
+      background: var(--ios-coral-soft);
+      border: none;
+      color: var(--ios-coral);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .ios-today-pill-btn.visible {
+      display: inline-flex;
+    }
+
+    .ios-today-pill-btn:active {
+      transform: scale(0.94);
+      opacity: 0.8;
+    }
+
+    /* Крупный заголовок экрана в стиле Apple Health (единый сбалансированный блок) */
+    .ios-large-title-wrap {
+      padding: calc(16px + var(--safe-top)) 16px 14px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ios-title-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ios-large-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--label-secondary);
+      letter-spacing: -0.01em;
+      padding-left: 2px;
+    }
+
+    .ios-large-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--label-primary);
+    }
+
+    .ios-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 2px;
+    }
+
+    /* ==========================================================================
+       КОНТЕНТ И ВКЛАДКИ
+       ========================================================================== */
+    .ios-content {
+      flex: 1;
+      padding: 0 16px calc(104px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .tab-page {
+      display: none;
+      flex-direction: column;
+      gap: 20px;
+      animation: iosPageAppear 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .tab-page.active {
+      display: flex;
+    }
+
+    @keyframes iosPageAppear {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==========================================================================
+       APPLE HEALTH КАРТОЧКИ И INSET GROUPED СЕКЦИИ
+       ========================================================================== */
+    .section-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .section-header-label {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--label-secondary);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .health-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 0.5px solid var(--border-glass);
+      border-radius: var(--radius-card);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .inset-grouped-list {
+      background: var(--bg-card);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 0.5px solid var(--border-glass);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .grouped-row {
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      min-height: 48px;
+    }
+
+    .grouped-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background-color: var(--border-hairline);
+    }
+
+    .row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .row-title {
+      font-size: 16px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--label-primary);
+    }
+
+    .row-subtitle {
+      font-size: 12.5px;
+      color: var(--label-secondary);
+    }
+
+    /* ==========================================================================
+       ЭКРАН «СЕГОДНЯ»: СЕГМЕНТИРОВАННОЕ КОЛЬЦО APPLE HEALTH
+       ========================================================================== */
+    .cycle-ring-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 18px 20px;
+      text-align: center;
+    }
+
+    .health-ring-box {
+      position: relative;
+      width: 244px;
+      height: 244px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .health-ring-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .ring-center-info {
+      position: absolute;
+      inset: 34px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .ring-status-tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .ring-big-number {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.035em;
+      color: var(--label-primary);
+    }
+
+    .ring-sub-caption {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label-secondary);
+      margin-top: 4px;
+    }
+
+    .prediction-headline {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--label-primary);
+      margin-bottom: 6px;
+    }
+
+    .prediction-pills {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .ios-pill-badge {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pill-coral { background: var(--ios-coral-soft); color: var(--ios-coral); }
+    .pill-purple { background: var(--ios-purple-soft); color: var(--ios-purple); }
+    .pill-indigo { background: var(--ios-indigo-soft); color: var(--ios-indigo); }
+    .pill-green { background: var(--ios-green-soft); color: var(--ios-green); }
+    .pill-orange { background: var(--ios-orange-soft); color: var(--ios-orange); }
+
+    /* Нативные кнопки iOS */
+    .ios-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 15px;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.16s ease, background-color 0.2s ease;
+      user-select: none;
+    }
+
+    .ios-btn:active {
+      transform: scale(0.97);
+      opacity: 0.88;
+    }
+
+    .ios-btn-coral {
+      background-color: var(--ios-coral);
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px var(--ios-coral-glow);
+    }
+
+    .ios-btn-tinted {
+      background-color: var(--ios-coral-soft);
+      color: var(--ios-coral);
+    }
+
+    .ios-btn-fill {
+      background-color: var(--bg-fill);
+      color: var(--label-primary);
+    }
+
+    .ios-btn-sm {
+      width: auto;
+      height: 32px;
+      padding: 0 13px;
+      font-size: 13.5px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       ЧЕК-ИН ДНЯ (APPLE HEALTH LOGGING CHIPS)
+       ========================================================================== */
+    .log-block {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+    }
+
+    .log-block:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background-color: var(--border-hairline);
+    }
+
+    .log-block-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--label-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .ios-chip {
+      background-color: var(--bg-fill-secondary);
+      color: var(--label-primary);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.16s ease, color 0.16s ease;
+      user-select: none;
+    }
+
+    .ios-chip:active {
+      transform: scale(0.94);
+    }
+
+    .ios-chip.active-coral {
+      background-color: var(--ios-coral);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ios-chip.active-purple {
+      background-color: var(--ios-purple);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ios-chip.active-indigo {
+      background-color: var(--ios-indigo);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ios-chip.active-green {
+      background-color: var(--ios-green);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .ios-chip.active-orange {
+      background-color: var(--ios-orange);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    /* Капли интенсивности в стиле Apple Health */
+    .drops-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .drop-svg {
+      width: 11px;
+      height: 11px;
+    }
+
+    .ios-note-input {
+      width: 100%;
+      background-color: var(--bg-fill-secondary);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--label-primary);
+      min-height: 68px;
+      resize: none;
+      outline: none;
+      transition: background-color 0.2s ease;
+    }
+
+    .ios-note-input:focus {
+      background-color: var(--bg-fill);
+    }
+
+    .ios-note-input::placeholder {
+      color: var(--label-tertiary);
+    }
+
+    /* ==========================================================================
+       ЭКРАН «КАЛЕНДАРЬ»
+       ========================================================================== */
+    .cal-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-month-label {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-nav-arrows {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cal-arrow-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background-color: var(--bg-fill);
+      color: var(--ios-coral);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cal-arrow-btn:active {
+      transform: scale(0.9);
+    }
+
+    .bulk-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background-color: var(--bg-fill-secondary);
+      margin-bottom: 14px;
+      transition: background-color 0.2s ease;
+    }
+
+    .bulk-banner.is-on {
+      background-color: var(--ios-coral-soft);
+    }
+
+    .bulk-banner-text {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--label-secondary);
+    }
+
+    .bulk-banner.is-on .bulk-banner-text {
+      color: var(--ios-coral);
+      font-weight: 600;
+    }
+
+    .cal-dow-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--label-tertiary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .cal-days-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--label-primary);
+      position: relative;
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid transparent;
+      transition: transform 0.14s ease, background-color 0.15s ease;
+    }
+
+    .cal-day:active {
+      transform: scale(0.88);
+    }
+
+    .cal-day.empty {
+      pointer-events: none;
+    }
+
+    .cal-day.today {
+      font-weight: 800;
+      color: var(--ios-coral);
+    }
+
+    .cal-day.selected {
+      box-shadow: 0 0 0 2px var(--label-primary);
+    }
+
+    /* Отмеченные месячные */
+    .cal-day.logged-period {
+      background-color: var(--ios-coral);
+      color: #FFFFFF !important;
+      font-weight: 700;
+    }
+
+    /* Прогноз будущих месячных */
+    .cal-day.forecast-period {
+      border: 1.5px dashed var(--ios-coral);
+      background-color: var(--ios-coral-soft);
+      color: var(--ios-coral);
+      font-weight: 600;
+    }
+
+    /* Фертильное окно */
+    .cal-day.fertile {
+      background-color: var(--ios-purple-soft);
+      color: var(--ios-purple);
+      font-weight: 600;
+    }
+
+    /* День овуляции */
+    .cal-day.ovulation {
+      background-color: var(--ios-purple-soft);
+      border: 1.5px solid var(--ios-purple);
+      color: var(--ios-purple);
+      font-weight: 800;
+    }
+
+    /* Индикатор наличия заметок/симптомов */
+    .cal-log-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--label-secondary);
+      position: absolute;
+      bottom: 4px;
+    }
+
+    .cal-day.logged-period .cal-log-dot {
+      background-color: #FFFFFF;
+    }
+
+    .cal-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 0.5px solid var(--border-hairline);
+      font-size: 12px;
+      color: var(--label-secondary);
+    }
+
+    .legend-pair {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-circle {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    /* ==========================================================================
+       ЭКРАН «СТАТИСТИКА» (APPLE HEALTH HIGHLIGHTS)
+       ========================================================================== */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .highlight-box {
+      background: var(--bg-card);
+      backdrop-filter: blur(32px) saturate(210%);
+      -webkit-backdrop-filter: blur(32px) saturate(210%);
+      border: 0.5px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 14px 10px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .highlight-val {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--label-primary);
+    }
+
+    .highlight-lbl {
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--label-secondary);
+      line-height: 1.25;
+    }
+
+    .history-bar-row {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .history-bar-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background-color: var(--border-hairline);
+    }
+
+    .history-bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .history-dates {
+      font-weight: 600;
+      color: var(--label-primary);
+    }
+
+    .history-len {
+      font-weight: 600;
+      color: var(--label-secondary);
+    }
+
+    .history-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-fill);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .history-fill-coral {
+      height: 100%;
+      background-color: var(--ios-coral);
+      border-radius: var(--radius-pill);
+    }
+
+    .symptom-stat-row {
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      position: relative;
+    }
+
+    .symptom-stat-row:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 16px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background-color: var(--border-hairline);
+    }
+
+    .symptom-stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .symptom-meter-bg {
+      width: 100%;
+      height: 6px;
+      background-color: var(--bg-fill);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+
+    .symptom-meter-fill {
+      height: 100%;
+      background-color: var(--ios-purple);
+      border-radius: var(--radius-pill);
+    }
+
+    /* ==========================================================================
+       НАТИВНЫЕ ЭЛЕМЕНТЫ НАСТРОЕК (iOS SWITCH, SEGMENTED CONTROL, STEPPER)
+       ========================================================================== */
+    .ios-segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background-color: var(--bg-fill);
+      padding: 3px;
+      border-radius: 11px;
+      position: relative;
+    }
+
+    .ios-seg-option {
+      border: none;
+      background: transparent;
+      color: var(--label-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 8px;
+      border-radius: 8.5px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ios-seg-option.active {
+      background-color: var(--bg-card);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12), 0 0.5px 1px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Нативный iOS Toggle Switch */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 51px;
+      height: 31px;
+      flex-shrink: 0;
+    }
+
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: var(--bg-fill);
+      border-radius: 31px;
+      transition: background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-slider::before {
+      content: "";
+      position: absolute;
+      height: 27px;
+      width: 27px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ios-switch input:checked + .ios-slider {
+      background-color: var(--ios-green);
+    }
+
+    .ios-switch input:checked + .ios-slider::before {
+      transform: translateX(20px);
+    }
+
+    .ios-stepper {
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-fill);
+      border-radius: 9px;
+      overflow: hidden;
+      height: 32px;
+    }
+
+    .ios-stepper button {
+      width: 36px;
+      height: 32px;
+      border: none;
+      background: transparent;
+      color: var(--label-primary);
+      font-size: 18px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ios-stepper button:active {
+      background-color: var(--bg-fill-secondary);
+    }
+
+    .ios-stepper-val {
+      min-width: 38px;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 600;
+      border-left: 0.5px solid var(--border-hairline);
+      border-right: 0.5px solid var(--border-hairline);
+    }
+
+    .row-action-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 14px 16px;
+      text-align: left;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ios-blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .row-action-btn:active {
+      background-color: var(--bg-fill-secondary);
+    }
+
+    .row-action-btn.destructive {
+      color: var(--ios-red);
+    }
+
+    /* ==========================================================================
+       КАСТОМНОЕ iOS PULL-DOWN МЕНЮ ВЫБОРА ЯЗЫКА (LIQUID GLASS)
+       ========================================================================== */
+    .ios-menu-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .ios-menu-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--bg-fill);
+      border: 0.5px solid var(--border-glass);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--label-primary);
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.16s ease;
+    }
+
+    .ios-menu-trigger:active {
+      transform: scale(0.95);
+      background-color: var(--bg-fill-secondary);
+    }
+
+    .ios-menu-trigger svg {
+      width: 14px;
+      height: 14px;
+      color: var(--label-secondary);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ios-menu-wrap.open .ios-menu-trigger svg {
+      transform: rotate(180deg);
+    }
+
+    .ios-pulldown-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 186px;
+      background: var(--bg-card-glass);
+      backdrop-filter: blur(36px) saturate(220%);
+      -webkit-backdrop-filter: blur(36px) saturate(220%);
+      border: 0.5px solid var(--border-glass);
+      border-radius: 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06), var(--glass-rim);
+      overflow: hidden;
+      z-index: 90;
+      opacity: 0;
+      transform: scale(0.9) translateY(-6px);
+      transform-origin: top right;
+      pointer-events: none;
+      transition: opacity 0.2s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .ios-menu-wrap.open .ios-pulldown-popover {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+      pointer-events: auto;
+    }
+
+    .ios-pulldown-item {
+      width: 100%;
+      padding: 11px 15px;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 400;
+      letter-spacing: -0.015em;
+      color: var(--label-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      position: relative;
+      text-align: left;
+      transition: background-color 0.14s ease;
+    }
+
+    .ios-pulldown-item:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      left: 15px;
+      right: 0;
+      bottom: 0;
+      height: 0.5px;
+      background-color: var(--border-hairline);
+    }
+
+    .ios-pulldown-item:hover,
+    .ios-pulldown-item:active {
+      background-color: var(--bg-fill-secondary);
+    }
+
+    .ios-pulldown-item.selected {
+      font-weight: 600;
+      color: var(--ios-coral);
+    }
+
+    .ios-pulldown-check {
+      width: 15px;
+      height: 15px;
+      opacity: 0;
+      color: var(--ios-coral);
+      flex-shrink: 0;
+    }
+
+    .ios-pulldown-item.selected .ios-pulldown-check {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       ПАРЯЩАЯ СТЕКЛЯННАЯ КАПСУЛА НАВИГАЦИИ (iOS 26/27 LIQUID GLASS TAB BAR)
+       ========================================================================== */
+    .floating-tab-bar-wrap {
+      position: fixed;
+      bottom: calc(12px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 448px;
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .liquid-glass-pill {
+      pointer-events: auto;
+      height: 64px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-pill-glass);
+      backdrop-filter: blur(34px) saturate(220%);
+      -webkit-backdrop-filter: blur(34px) saturate(220%);
+      border: 0.5px solid var(--border-glass);
+      box-shadow: var(--shadow-floating-bar);
+      padding: 5px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      align-items: center;
+      gap: 2px;
+    }
+
+    .glass-tab-item {
+      height: 100%;
+      border: 0.5px solid transparent;
+      background: transparent;
+      border-radius: var(--radius-pill);
+      color: var(--label-secondary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      transition: background-color 0.22s ease, color 0.22s ease, transform 0.16s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-tab-item svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.9;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .glass-tab-item:active {
+      transform: scale(0.94);
+    }
+
+    .glass-tab-item.active {
+      background: var(--bg-active-glass);
+      border-color: var(--border-glass);
+      color: var(--ios-coral);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08), var(--glass-rim);
+    }
+
+    .glass-tab-item.active svg {
+      transform: scale(1.06);
+    }
+
+    /* ==========================================================================
+       IOS DYNAMIC ISLAND STYLE TOAST & ALERT MODAL
+       ========================================================================== */
+    .ios-toast {
+      position: fixed;
+      top: calc(14px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--bg-card-glass);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 0.5px solid var(--border-glass);
+      color: var(--label-primary);
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16);
+      z-index: 160;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+    }
+
+    .ios-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .ios-alert-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 180;
+    }
+
+    .ios-alert-backdrop.open {
+      display: flex;
+    }
+
+    .ios-alert-box {
+      width: 100%;
+      max-width: 280px;
+      background: var(--bg-card-glass);
+      backdrop-filter: blur(26px) saturate(180%);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      border-radius: 16px;
+      border: 0.5px solid var(--border-glass);
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+    }
+
+    .ios-alert-body {
+      padding: 20px 18px 18px;
+    }
+
+    .ios-alert-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .ios-alert-msg {
+      font-size: 13px;
+      color: var(--label-secondary);
+      line-height: 1.38;
+    }
+
+    .ios-alert-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 0.5px solid var(--border-hairline);
+    }
+
+    .ios-alert-btn {
+      height: 44px;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ios-blue);
+      cursor: pointer;
+    }
+
+    .ios-alert-btn:first-child {
+      border-right: 0.5px solid var(--border-hairline);
+    }
+
+    .ios-alert-btn.bold-destructive {
+      font-weight: 600;
+      color: var(--ios-red);
+    }
+  </style>
+</head>
+<body>
+
+<div class="ios-viewport">
+  <!-- КОМПАКТНАЯ ШТОРКА ПРИ ПРОКРУТКЕ -->
+  <header class="ios-navbar" id="iosNavbar">
+    <div class="nav-left-slot"></div>
+    <div class="nav-center-title" id="navCollapsedTitle">Цикл</div>
+    <div class="nav-right-slot">
+      <button class="ios-glass-circle-btn" style="width: 32px; height: 32px;" onclick="toggleQuickTheme()" aria-label="Theme" id="stickyThemeBtn"></button>
+    </div>
+  </header>
+
+  <!-- ЕДИНЫЙ ЗАГОЛОВОК APPLE HEALTH -->
+  <div class="ios-large-title-wrap">
+    <div class="ios-title-stack">
+      <span class="ios-large-date" id="largeDateSubtitle">9 декабря</span>
+      <h1 class="ios-large-title" id="largePageTitle">Цикл</h1>
+    </div>
+    <div class="ios-header-actions">
+      <button class="ios-today-pill-btn" id="navTodayBtn" onclick="jumpToToday()">Сегодня</button>
+      <button class="ios-glass-circle-btn" id="themeToggleBtn" onclick="toggleQuickTheme()" aria-label="Theme"></button>
+    </div>
+  </div>
+
+  <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+  <main class="ios-content">
+
+    <!-- ====================================================================
+         ВКЛАДКА 1: СЕГОДНЯ
+         ==================================================================== -->
+    <section id="page-today" class="tab-page active">
+      <div class="health-card cycle-ring-card">
+        <div class="health-ring-box">
+          <svg class="health-ring-svg" viewBox="0 0 244 244" id="healthRingSvg">
+            <!-- Сегменты кольца строятся динамически в JS -->
+          </svg>
+          <div class="ring-center-info">
+            <span class="ring-status-tag pill-coral" id="ringPhaseBadge">Фолликулярная</span>
+            <div class="ring-big-number" id="ringCenterMain">День 1</div>
+            <div class="ring-sub-caption" id="ringCenterSub">из 28 дней</div>
+          </div>
+        </div>
+
+        <div class="prediction-headline" id="todayForecastHeadline">Следующие месячные через 14 дн.</div>
+        <div class="prediction-pills" id="todayFertilityPills"></div>
+
+        <button class="ios-btn ios-btn-coral" id="mainPeriodToggleBtn" onclick="toggleTodayPeriod()">
+          Отметить месячные
+        </button>
+      </div>
+
+      <!-- Чек-ин дня в стиле Apple Health -->
+      <div class="section-group">
+        <div class="section-header-label">
+          <span id="lblDailyCheckin">Чек-ин дня</span>
+          <span id="autoSaveBadge" style="font-weight: 500; text-transform: none;">Сохранено</span>
+        </div>
+
+        <div class="inset-grouped-list">
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblFlowTitle">Интенсивность выделений</span></div>
+            <div class="chips-wrap" id="todayFlowList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblSymptomsTitle">Симптомы</span></div>
+            <div class="chips-wrap" id="todaySymptomsList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblMoodTitle">Настроение</span></div>
+            <div class="chips-wrap" id="todayMoodList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblIntimacyTitle">Интим и либидо</span></div>
+            <div class="chips-wrap" id="todayIntimacyList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblMedsTitle">Препараты и витамины</span></div>
+            <div class="chips-wrap" id="todayMedsList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblNoteTitle">Заметка</span></div>
+            <textarea class="ios-note-input" id="todayNoteInput" placeholder="Добавить заметку за сегодня..." oninput="handleNoteChange(TODAY_STR, this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ВКЛАДКА 2: КАЛЕНДАРЬ
+         ==================================================================== -->
+    <section id="page-calendar" class="tab-page">
+      <div class="health-card">
+        <div class="cal-top-bar">
+          <span class="cal-month-label" id="calMonthHeader">Декабрь 2026</span>
+          <div class="cal-nav-arrows">
+            <button class="cal-arrow-btn" onclick="changeCalMonth(-1)" aria-label="Prev">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="cal-arrow-btn" onclick="changeCalMonth(1)" aria-label="Next">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bulk-banner" id="bulkSelectBanner">
+          <span class="bulk-banner-text" id="bulkBannerLabel">Отметить несколько дней подряд</span>
+          <button class="ios-btn ios-btn-tinted ios-btn-sm" id="bulkToggleBtn" onclick="toggleBulkSelect()">Выбрать</button>
+        </div>
+
+        <div class="cal-dow-grid" id="calDowGrid">
+          <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
+        </div>
+        <div class="cal-days-grid" id="calDaysGrid"></div>
+
+        <div class="cal-legend-row">
+          <div class="legend-pair">
+            <span class="legend-circle" style="background-color: var(--ios-coral);"></span>
+            <span id="legPeriod">Месячные</span>
+          </div>
+          <div class="legend-pair">
+            <span class="legend-circle" style="border: 1.5px dashed var(--ios-coral); background-color: var(--ios-coral-soft);"></span>
+            <span id="legForecast">Прогноз</span>
+          </div>
+          <div class="legend-pair">
+            <span class="legend-circle" style="background-color: var(--ios-purple-soft); border: 1.5px solid var(--ios-purple);"></span>
+            <span id="legOvulation">Овуляция и фертильность</span>
+          </div>
+          <div class="legend-pair">
+            <span class="legend-circle" style="width: 6px; height: 6px; background-color: var(--label-secondary);"></span>
+            <span id="legNote">Запись</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Карточка выбранного дня -->
+      <div class="section-group">
+        <div class="section-header-label">
+          <span id="calSelectedTitle">Выбранный день</span>
+          <button class="ios-btn ios-btn-tinted ios-btn-sm" id="calDayPeriodBtn" onclick="toggleSelectedDayPeriod()">Отметить месячные</button>
+        </div>
+
+        <div class="inset-grouped-list">
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblCalFlow">Выделения</span></div>
+            <div class="chips-wrap" id="calFlowList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblCalSymptoms">Симптомы</span></div>
+            <div class="chips-wrap" id="calSymptomsList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblCalMood">Настроение</span></div>
+            <div class="chips-wrap" id="calMoodList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblCalExtras">Интим и препараты</span></div>
+            <div class="chips-wrap" id="calExtrasList"></div>
+          </div>
+
+          <div class="log-block">
+            <div class="log-block-title"><span id="lblCalNote">Заметка</span></div>
+            <textarea class="ios-note-input" id="calNoteInput" placeholder="Заметка к этому дню..." oninput="handleNoteChange(ui.selectedDate, this.value)"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ВКЛАДКА 3: СТАТИСТИКА
+         ==================================================================== -->
+    <section id="page-stats" class="tab-page">
+      <div class="highlights-grid">
+        <div class="highlight-box">
+          <span class="highlight-val" id="statAvgCycle">28 дн.</span>
+          <span class="highlight-lbl" id="lblStatAvgCycle">Средняя длина цикла</span>
+        </div>
+        <div class="highlight-box">
+          <span class="highlight-val" id="statAvgPeriod">5 дн.</span>
+          <span class="highlight-lbl" id="lblStatAvgPeriod">Длительность месячных</span>
+        </div>
+        <div class="highlight-box">
+          <span class="highlight-val" id="statRegularity">Ровный</span>
+          <span class="highlight-lbl" id="statRegularitySub">Разброс ±1 дн.</span>
+        </div>
+      </div>
+
+      <div class="section-group">
+        <div class="section-header-label">
+          <span id="lblCycleHistory">История циклов</span>
+          <span id="statCycleCount">0 записей</span>
+        </div>
+        <div class="inset-grouped-list" id="cycleHistoryContainer"></div>
+      </div>
+
+      <div class="section-group">
+        <div class="section-header-label">
+          <span id="lblTopSymptoms">Частые симптомы</span>
+          <span id="lblRecentCycles">За последние циклы</span>
+        </div>
+        <div class="inset-grouped-list" id="symptomsStatsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         ВКЛАДКА 4: НАСТРОЙКИ
+         ==================================================================== -->
+    <section id="page-settings" class="tab-page">
+      <div class="section-group" style="position: relative; z-index: 25;">
+        <div class="section-header-label"><span id="lblSetAppearance">Оформление и язык</span></div>
+        <div class="inset-grouped-list" style="overflow: visible;">
+          <div style="padding: 12px;">
+            <div class="ios-segmented" id="themeSegmentControl">
+              <button class="ios-seg-option" data-theme-val="light" id="segThemeLight" onclick="setThemePreference('light')">Светлая</button>
+              <button class="ios-seg-option" data-theme-val="dark" id="segThemeDark" onclick="setThemePreference('dark')">Тёмная</button>
+              <button class="ios-seg-option" data-theme-val="system" id="segThemeSystem" onclick="setThemePreference('system')">Системная</button>
+            </div>
+          </div>
+          <div class="grouped-row" style="overflow: visible;">
+            <div class="row-main">
+              <span class="row-title" id="lblSetLangTitle">Язык интерфейса</span>
+              <span class="row-subtitle" id="lblSetLangSub">Автоматически подстраивается под iPhone</span>
+            </div>
+            <div class="ios-menu-wrap" id="langMenuWrap">
+              <button type="button" class="ios-menu-trigger" id="langMenuTrigger" onclick="toggleLangMenu(event)">
+                <span id="langMenuCurrentLabel">Авто (iOS)</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <div class="ios-pulldown-popover" id="langMenuPopover" role="menu">
+                <button type="button" class="ios-pulldown-item" data-lang-val="system" onclick="selectLangFromMenu('system')">
+                  <span id="optLangSystem">Авто (iOS)</span>
+                  <svg class="ios-pulldown-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <button type="button" class="ios-pulldown-item" data-lang-val="ru" onclick="selectLangFromMenu('ru')">
+                  <span>Русский</span>
+                  <svg class="ios-pulldown-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <button type="button" class="ios-pulldown-item" data-lang-val="en" onclick="selectLangFromMenu('en')">
+                  <span>English</span>
+                  <svg class="ios-pulldown-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <button type="button" class="ios-pulldown-item" data-lang-val="pl" onclick="selectLangFromMenu('pl')">
+                  <span>Polski</span>
+                  <svg class="ios-pulldown-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+                <button type="button" class="ios-pulldown-item" data-lang-val="uk" onclick="selectLangFromMenu('uk')">
+                  <span>Українська</span>
+                  <svg class="ios-pulldown-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-group">
+        <div class="section-header-label"><span id="lblSetPredictions">Прогнозы и параметры</span></div>
+        <div class="inset-grouped-list">
+          <div class="grouped-row">
+            <div class="row-main">
+              <span class="row-title" id="lblSetAutoCalcTitle">Авторасчёт по истории</span>
+              <span class="row-subtitle" id="lblSetAutoCalcSub">Учитывать прошлые циклы для прогноза</span>
+            </div>
+            <label class="ios-switch">
+              <input type="checkbox" id="autoCalcSwitch" onchange="toggleAutoCalc(this.checked)">
+              <span class="ios-slider"></span>
+            </label>
+          </div>
+          <div class="grouped-row">
+            <div class="row-main">
+              <span class="row-title" id="lblSetCycleLenTitle">Длина цикла</span>
+              <span class="row-subtitle" id="lblSetCycleLenSub">Базовое значение (21–45 дн.)</span>
+            </div>
+            <div class="ios-stepper">
+              <button type="button" onclick="adjustSetting('defaultCycleLength', -1)">−</button>
+              <span class="ios-stepper-val" id="setCycleVal">28</span>
+              <button type="button" onclick="adjustSetting('defaultCycleLength', 1)">+</button>
+            </div>
+          </div>
+          <div class="grouped-row">
+            <div class="row-main">
+              <span class="row-title" id="lblSetPeriodLenTitle">Длительность месячных</span>
+              <span class="row-subtitle" id="lblSetPeriodLenSub">Среднее число дней (2–10 дн.)</span>
+            </div>
+            <div class="ios-stepper">
+              <button type="button" onclick="adjustSetting('defaultPeriodLength', -1)">−</button>
+              <span class="ios-stepper-val" id="setPeriodVal">5</span>
+              <button type="button" onclick="adjustSetting('defaultPeriodLength', 1)">+</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-group">
+        <div class="section-header-label"><span id="lblSetData">Данные</span></div>
+        <div class="inset-grouped-list">
+          <button class="row-action-btn" onclick="exportDataJson()">
+            <span id="lblBtnExport">Экспортировать резервную копию (JSON)</span>
+            <span style="color: var(--label-tertiary);">›</span>
+          </button>
+          <button class="row-action-btn" onclick="document.getElementById('importFileInput').click()">
+            <span id="lblBtnImport">Импортировать из файла (JSON)</span>
+            <span style="color: var(--label-tertiary);">›</span>
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" style="display: none;" onchange="importDataJson(event)">
+          <button class="row-action-btn destructive" onclick="confirmClearAllData()">
+            <span id="lblBtnReset">Сбросить демо-данные и очистить записи</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ПАРЯЩАЯ СТЕКЛЯННАЯ КАПСУЛА НАВИГАЦИИ (iOS 26/27 LIQUID GLASS) -->
+  <div class="floating-tab-bar-wrap">
+    <nav class="liquid-glass-pill" aria-label="Tabs">
+      <button class="glass-tab-item active" data-page="today" onclick="navigateTo('today')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+        <span id="tabLblToday">Сегодня</span>
+      </button>
+      <button class="glass-tab-item" data-page="calendar" onclick="navigateTo('calendar')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18" stroke-linecap="round"/></svg>
+        <span id="tabLblCalendar">Календарь</span>
+      </button>
+      <button class="glass-tab-item" data-page="stats" onclick="navigateTo('stats')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 20V10M12 20V4M6 20v-6" stroke-linecap="round"/></svg>
+        <span id="tabLblStats">Статистика</span>
+      </button>
+      <button class="glass-tab-item" data-page="settings" onclick="navigateTo('settings')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span id="tabLblSettings">Настройки</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ iOS -->
+<div class="ios-toast" id="iosToast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--ios-green)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="iosToastText">Сохранено</span>
+</div>
+
+<!-- НАТИВНЫЙ iOS ALERT -->
+<div class="ios-alert-backdrop" id="iosAlertBackdrop">
+  <div class="ios-alert-box">
+    <div class="ios-alert-body">
+      <div class="ios-alert-title" id="iosAlertTitle">Подтверждение</div>
+      <div class="ios-alert-msg" id="iosAlertMsg">Вы уверены?</div>
+    </div>
+    <div class="ios-alert-actions">
+      <button class="ios-alert-btn" id="iosAlertCancelBtn" onclick="closeIosAlert()">Отмена</button>
+      <button class="ios-alert-btn bold-destructive" id="iosAlertConfirmBtn">Очистить</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ==========================================================================
+     МНОГОЯЗЫЧНЫЙ СЛОВАРЬ (RU / EN / PL / UK) + АВТООПРЕДЕЛЕНИЕ ЯЗЫКА iOS
+     ========================================================================== */
+  const STORAGE_KEY = 'ios_health_cycle_v1';
+
+  const I18N = {
+    ru: {
+      appTitle: 'Цикл',
+      todayBtn: 'Сегодня',
+      tabs: { today: 'Сегодня', calendar: 'Календарь', stats: 'Статистика', settings: 'Настройки' },
+      pageTitles: { today: 'Цикл', calendar: 'Календарь', stats: 'Статистика', settings: 'Настройки' },
+      phases: { menstruation: 'Менструация', follicular: 'Фолликулярная', fertile: 'Фертильное окно', luteal: 'Лютеиновая' },
+      ring: {
+        start: 'Начать',
+        noRecords: 'нет записей',
+        dayN: (d) => `День ${d}`,
+        ofDays: (t) => `из ${t} дней`,
+        menstruation: 'менструация',
+        inDays: (d) => `Через ${d} дн.`,
+        cycleDay: (d) => `День ${d} цикла`,
+        today: 'Сегодня',
+        delayDays: (d) => `+${d} дн.`
+      },
+      forecast: {
+        emptyHeadline: 'Отметь начало месячных для расчёта цикла',
+        emptyPill: 'Прогноз появится автоматически',
+        periodDayHeadline: (d) => `Идёт ${d}-й день месячных`,
+        lowFertility: 'Низкая вероятность зачатия',
+        ovuTodayHeadline: 'Предполагаемая овуляция сегодня',
+        peakFertility: (d) => `Пик фертильности • До месячных ${d} дн.`,
+        ovuInHeadline: (d) => `Овуляция через ${d} дн.`,
+        fertileWindow: (d) => `Фертильное окно • До месячных ${d} дн.`,
+        nextPeriodHeadline: (date) => `Прогноз месячных: ${date}`,
+        expectedToday: 'Ожидается начало нового цикла',
+        forecastStartToday: 'Прогноз старта сегодня',
+        delayHeadline: (date) => `Задержка относительно прогноза (${date})`,
+        logOnStart: 'Отметь начало при появлении'
+      },
+      actions: {
+        logPeriod: 'Отметить месячные',
+        unlogPeriodToday: 'Снять отметку месячных за сегодня',
+        unlogPeriod: 'Снять месячные',
+        saved: 'Сохранено',
+        periodLoggedToast: 'Месячные отмечены',
+        periodUnloggedToast: 'Отметка снята',
+        dayLoggedToast: 'День отмечен',
+        todayToast: 'Сегодняшняя дата',
+        darkThemeToast: 'Тёмная тема',
+        lightThemeToast: 'Светлая тема'
+      },
+      checkin: {
+        header: 'Чек-ин дня',
+        flow: 'Интенсивность выделений',
+        flowShort: 'Выделения',
+        symptoms: 'Симптомы',
+        mood: 'Настроение',
+        intimacy: 'Интим и либидо',
+        meds: 'Препараты и витамины',
+        extras: 'Интим и препараты',
+        note: 'Заметка',
+        notePlaceholderToday: 'Добавить заметку за сегодня...',
+        notePlaceholderCal: 'Заметка к этому дню...'
+      },
+      flowOptions: { none: 'Нет', spotting: 'Мажущие', light: 'Лёгкие', medium: 'Средние', heavy: 'Обильные' },
+      symptomOptions: {
+        cramps: 'Тянет живот', headache: 'Головная боль', fatigue: 'Усталость', bloating: 'Вздутие',
+        breasts: 'Чувствительность груди', lower_back: 'Поясница', nausea: 'Тошнота', acne: 'Акне'
+      },
+      moodOptions: {
+        calm: 'Спокойное', happy: 'Радостное', sad: 'Грустное',
+        irritable: 'Раздражительность', anxious: 'Тревожность', swings: 'Перепады'
+      },
+      intimacyOptions: { protected: 'Защищённый', unprotected: 'Незащищённый', high_libido: 'Высокое либидо' },
+      medsOptions: { painkiller: 'Обезболивающее', vitamins: 'Витамины', iron_mag: 'Железо / Магний' },
+      calendar: {
+        bulkIdle: 'Отметить несколько дней подряд',
+        bulkActive: 'Нажимай на дни месяца для отметки',
+        select: 'Выбрать',
+        done: 'Готово',
+        dow: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'],
+        months: ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'],
+        monthsGen: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
+        monthsShort: ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+        legPeriod: 'Месячные',
+        legForecast: 'Прогноз',
+        legOvulation: 'Овуляция и фертильность',
+        legNote: 'Запись'
+      },
+      stats: {
+        daysUnit: (n) => `${n} дн.`,
+        daysFull: (n) => `${n} дней`,
+        avgCycle: 'Средняя длина цикла',
+        avgPeriod: 'Длительность месячных',
+        regRegular: 'Ровный',
+        regNormal: 'В норме',
+        regIrregular: 'Плавающий',
+        regBase: 'Базовый расчёт',
+        regOne: '1 цикл в истории',
+        regSpread: (h) => `Разброс ±${h} дн.`,
+        historyTitle: 'История циклов',
+        cyclesCount: (n) => `${n} циклов`,
+        noHistory: 'Пока нет данных. Отметьте даты менструации в календаре или на экране «Сегодня».',
+        currentCycle: (d) => `Текущий • ${d} дн.`,
+        topSymptoms: 'Частые симптомы',
+        recentCycles: 'За последние циклы',
+        noSymptoms: 'Отмечайте симптомы в чек-ине дня, чтобы видеть статистику здесь.',
+        timesPct: (c, p) => `${c} раз (${p}%)`
+      },
+      settings: {
+        appearance: 'Оформление и язык',
+        light: 'Светлая',
+        dark: 'Тёмная',
+        system: 'Системная',
+        langTitle: 'Язык интерфейса',
+        langSub: 'Автоматически подстраивается под iPhone',
+        langAuto: 'Авто (iOS)',
+        predictions: 'Прогнозы и параметры',
+        autoCalcTitle: 'Авторасчёт по истории',
+        autoCalcSub: 'Учитывать прошлые циклы для прогноза',
+        autoCalcOnToast: 'Авторасчёт включён',
+        autoCalcOffToast: 'Ручной режим расчёта',
+        cycleLenTitle: 'Длина цикла',
+        cycleLenSub: 'Базовое значение (21–45 дн.)',
+        periodLenTitle: 'Длительность месячных',
+        periodLenSub: 'Среднее число дней (2–10 дн.)',
+        data: 'Данные',
+        exportBtn: 'Экспортировать резервную копию (JSON)',
+        importBtn: 'Импортировать из файла (JSON)',
+        resetBtn: 'Сбросить демо-данные и очистить записи',
+        exportToast: 'Файл резервной копии сохранён',
+        importToast: 'Данные восстановлены',
+        importErrToast: 'Неверный формат файла',
+        resetAlertTitle: 'Очистить все записи?',
+        resetAlertMsg: 'Все отмеченные циклы, симптомы и заметки будут удалены с этого устройства.',
+        cancel: 'Отмена',
+        confirmClear: 'Очистить',
+        clearedToast: 'Все записи очищены'
+      }
+    },
+
+    en: {
+      appTitle: 'Cycle',
+      todayBtn: 'Today',
+      tabs: { today: 'Today', calendar: 'Calendar', stats: 'Statistics', settings: 'Settings' },
+      pageTitles: { today: 'Cycle', calendar: 'Calendar', stats: 'Statistics', settings: 'Settings' },
+      phases: { menstruation: 'Menstruation', follicular: 'Follicular', fertile: 'Fertile Window', luteal: 'Luteal' },
+      ring: {
+        start: 'Start',
+        noRecords: 'no entries',
+        dayN: (d) => `Day ${d}`,
+        ofDays: (t) => `of ${t} days`,
+        menstruation: 'period',
+        inDays: (d) => `In ${d}d`,
+        cycleDay: (d) => `Cycle Day ${d}`,
+        today: 'Today',
+        delayDays: (d) => `+${d}d`
+      },
+      forecast: {
+        emptyHeadline: 'Log your period start to calculate your cycle',
+        emptyPill: 'Predictions appear automatically',
+        periodDayHeadline: (d) => `Period Day ${d}`,
+        lowFertility: 'Low chance of pregnancy',
+        ovuTodayHeadline: 'Estimated ovulation today',
+        peakFertility: (d) => `Peak fertility • Period in ${d}d`,
+        ovuInHeadline: (d) => `Ovulation in ${d} days`,
+        fertileWindow: (d) => `Fertile window • Period in ${d}d`,
+        nextPeriodHeadline: (date) => `Next period: ${date}`,
+        expectedToday: 'New cycle expected today',
+        forecastStartToday: 'Predicted start today',
+        delayHeadline: (date) => `Late compared to prediction (${date})`,
+        logOnStart: 'Log when your period starts'
+      },
+      actions: {
+        logPeriod: 'Log Period',
+        unlogPeriodToday: 'Remove Today’s Period Log',
+        unlogPeriod: 'Remove Period',
+        saved: 'Saved',
+        periodLoggedToast: 'Period logged',
+        periodUnloggedToast: 'Period removed',
+        dayLoggedToast: 'Day logged',
+        todayToast: 'Jumped to today',
+        darkThemeToast: 'Dark Mode',
+        lightThemeToast: 'Light Mode'
+      },
+      checkin: {
+        header: 'Daily Check-in',
+        flow: 'Flow Intensity',
+        flowShort: 'Flow',
+        symptoms: 'Symptoms',
+        mood: 'Mood',
+        intimacy: 'Intimacy & Libido',
+        meds: 'Meds & Vitamins',
+        extras: 'Intimacy & Meds',
+        note: 'Note',
+        notePlaceholderToday: 'Add a note for today...',
+        notePlaceholderCal: 'Add a note for this day...'
+      },
+      flowOptions: { none: 'None', spotting: 'Spotting', light: 'Light', medium: 'Medium', heavy: 'Heavy' },
+      symptomOptions: {
+        cramps: 'Cramps', headache: 'Headache', fatigue: 'Fatigue', bloating: 'Bloating',
+        breasts: 'Tender Breasts', lower_back: 'Lower Back', nausea: 'Nausea', acne: 'Acne'
+      },
+      moodOptions: {
+        calm: 'Calm', happy: 'Happy', sad: 'Sad',
+        irritable: 'Irritable', anxious: 'Anxious', swings: 'Mood Swings'
+      },
+      intimacyOptions: { protected: 'Protected', unprotected: 'Unprotected', high_libido: 'High Libido' },
+      medsOptions: { painkiller: 'Painkiller', vitamins: 'Vitamins', iron_mag: 'Iron / Magnesium' },
+      calendar: {
+        bulkIdle: 'Log multiple days in a row',
+        bulkActive: 'Tap days on calendar to toggle',
+        select: 'Select',
+        done: 'Done',
+        dow: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+        months: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        monthsGen: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+        monthsShort: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        legPeriod: 'Period',
+        legForecast: 'Prediction',
+        legOvulation: 'Ovulation & Fertile',
+        legNote: 'Logged'
+      },
+      stats: {
+        daysUnit: (n) => `${n}d`,
+        daysFull: (n) => `${n} days`,
+        avgCycle: 'Average Cycle Length',
+        avgPeriod: 'Average Period Length',
+        regRegular: 'Regular',
+        regNormal: 'Normal',
+        regIrregular: 'Variable',
+        regBase: 'Default baseline',
+        regOne: '1 cycle logged',
+        regSpread: (h) => `Variation ±${h}d`,
+        historyTitle: 'Cycle History',
+        cyclesCount: (n) => `${n} cycles`,
+        noHistory: 'No cycle history yet. Log period dates on Today or Calendar.',
+        currentCycle: (d) => `Current • ${d}d`,
+        topSymptoms: 'Frequent Symptoms',
+        recentCycles: 'Across recent cycles',
+        noSymptoms: 'Log symptoms in Daily Check-in to see trends here.',
+        timesPct: (c, p) => `${c}x (${p}%)`
+      },
+      settings: {
+        appearance: 'Appearance & Language',
+        light: 'Light',
+        dark: 'Dark',
+        system: 'System',
+        langTitle: 'App Language',
+        langSub: 'Automatically matches your iPhone language',
+        langAuto: 'Auto (iOS)',
+        predictions: 'Predictions & Cycle',
+        autoCalcTitle: 'Auto-Calculate from History',
+        autoCalcSub: 'Use past cycles to refine predictions',
+        autoCalcOnToast: 'Auto-calculation enabled',
+        autoCalcOffToast: 'Manual baseline enabled',
+        cycleLenTitle: 'Cycle Length',
+        cycleLenSub: 'Baseline value (21–45 days)',
+        periodLenTitle: 'Period Length',
+        periodLenSub: 'Average days (2–10 days)',
+        data: 'Data Management',
+        exportBtn: 'Export Backup (JSON)',
+        importBtn: 'Import from File (JSON)',
+        resetBtn: 'Reset Demo Data & Clear All Logs',
+        exportToast: 'Backup file saved',
+        importToast: 'Data restored',
+        importErrToast: 'Invalid backup file',
+        resetAlertTitle: 'Clear All Records?',
+        resetAlertMsg: 'All logged periods, symptoms, and notes will be deleted from this device.',
+        cancel: 'Cancel',
+        confirmClear: 'Clear',
+        clearedToast: 'All records cleared'
+      }
+    },
+
+    pl: {
+      appTitle: 'Cykl',
+      todayBtn: 'Dzisiaj',
+      tabs: { today: 'Dzisiaj', calendar: 'Kalendarz', stats: 'Statystyki', settings: 'Ustawienia' },
+      pageTitles: { today: 'Cykl', calendar: 'Kalendarz', stats: 'Statystyki', settings: 'Ustawienia' },
+      phases: { menstruation: 'Menstruacja', follicular: 'Folikularna', fertile: 'Okno płodne', luteal: 'Lutealna' },
+      ring: {
+        start: 'Start',
+        noRecords: 'brak wpisów',
+        dayN: (d) => `Dzień ${d}`,
+        ofDays: (t) => `z ${t} dni`,
+        menstruation: 'okres',
+        inDays: (d) => `Za ${d} dni`,
+        cycleDay: (d) => `${d}. dzień cyklu`,
+        today: 'Dzisiaj',
+        delayDays: (d) => `+${d} dni`
+      },
+      forecast: {
+        emptyHeadline: 'Zaznacz początek okresu, aby obliczyć cykl',
+        emptyPill: 'Prognoza pojawi się automatycznie',
+        periodDayHeadline: (d) => `Trwa ${d}. dzień okresu`,
+        lowFertility: 'Niskie prawdopodobieństwo ciąży',
+        ovuTodayHeadline: 'Przewidywana owulacja dzisiaj',
+        peakFertility: (d) => `Szczyt płodności • Okres za ${d} dni`,
+        ovuInHeadline: (d) => `Owulacja za ${d} dni`,
+        fertileWindow: (d) => `Okno płodne • Okres za ${d} dni`,
+        nextPeriodHeadline: (date) => `Prognoza okresu: ${date}`,
+        expectedToday: 'Oczekiwany początek nowego cyklu',
+        forecastStartToday: 'Prognozowany start dzisiaj',
+        delayHeadline: (date) => `Opóźnienie względem prognozy (${date})`,
+        logOnStart: 'Zaznacz po rozpoczęciu'
+      },
+      actions: {
+        logPeriod: 'Zaznacz okres',
+        unlogPeriodToday: 'Usuń dzisiejszy wpis okresu',
+        unlogPeriod: 'Usuń okres',
+        saved: 'Zapisano',
+        periodLoggedToast: 'Okres zaznaczony',
+        periodUnloggedToast: 'Usunięto wpis',
+        dayLoggedToast: 'Dzień zaznaczony',
+        todayToast: 'Dzisiejsza data',
+        darkThemeToast: 'Tryb ciemny',
+        lightThemeToast: 'Tryb jasny'
+      },
+      checkin: {
+        header: 'Dziennik dnia',
+        flow: 'Intensywność krwawienia',
+        flowShort: 'Krwawienie',
+        symptoms: 'Objawy',
+        mood: 'Nastrój',
+        intimacy: 'Intymność i libido',
+        meds: 'Leki i witaminy',
+        extras: 'Intymność i leki',
+        note: 'Notatka',
+        notePlaceholderToday: 'Dodaj notatkę na dziś...',
+        notePlaceholderCal: 'Notatka do tego dnia...'
+      },
+      flowOptions: { none: 'Brak', spotting: 'Plamienie', light: 'Lekkie', medium: 'Średnie', heavy: 'Obfite' },
+      symptomOptions: {
+        cramps: 'Ból brzucha', headache: 'Ból głowy', fatigue: 'Zmęczenie', bloating: 'Wzdęcia',
+        breasts: 'Wrażliwe piersi', lower_back: 'Ból krzyża', nausea: 'Nudności', acne: 'Trądzik'
+      },
+      moodOptions: {
+        calm: 'Spokojny', happy: 'Radosny', sad: 'Smutny',
+        irritable: 'Drażliwość', anxious: 'Niepokój', swings: 'Wahania'
+      },
+      intimacyOptions: { protected: 'Z zabezpieczeniem', unprotected: 'Bez zabezpieczenia', high_libido: 'Wysokie libido' },
+      medsOptions: { painkiller: 'Przeciwbólowy', vitamins: 'Witaminy', iron_mag: 'Żelazo / Magnez' },
+      calendar: {
+        bulkIdle: 'Zaznacz kilka dni z rzędu',
+        bulkActive: 'Dotykaj dni w kalendarzu',
+        select: 'Wybierz',
+        done: 'Gotowe',
+        dow: ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'Sb', 'Nd'],
+        months: ['Styczeń', 'Luty', 'Marzec', 'Kwiecień', 'Maj', 'Czerwiec', 'Lipiec', 'Sierpień', 'Wrzesień', 'Październik', 'Listopad', 'Grudzień'],
+        monthsGen: ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'],
+        monthsShort: ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'],
+        legPeriod: 'Okres',
+        legForecast: 'Prognoza',
+        legOvulation: 'Owulacja i dni płodne',
+        legNote: 'Wpis'
+      },
+      stats: {
+        daysUnit: (n) => `${n} dni`,
+        daysFull: (n) => `${n} dni`,
+        avgCycle: 'Średnia długość cyklu',
+        avgPeriod: 'Czas trwania okresu',
+        regRegular: 'Regularny',
+        regNormal: 'W normie',
+        regIrregular: 'Zmienny',
+        regBase: 'Wartość bazowa',
+        regOne: '1 cykl w historii',
+        regSpread: (h) => `Odchylenie ±${h} dni`,
+        historyTitle: 'Historia cykli',
+        cyclesCount: (n) => `${n} cykli`,
+        noHistory: 'Brak danych. Zaznacz daty okresu w kalendarzu lub na ekranie „Dzisiaj”.',
+        currentCycle: (d) => `Obecny • ${d} dni`,
+        topSymptoms: 'Częste objawy',
+        recentCycles: 'Z ostatnich cykli',
+        noSymptoms: 'Zaznaczaj objawy w dzienniku dnia, aby zobaczyć statystyki.',
+        timesPct: (c, p) => `${c} razy (${p}%)`
+      },
+      settings: {
+        appearance: 'Wygląd i język',
+        light: 'Jasny',
+        dark: 'Ciemny',
+        system: 'Systemowy',
+        langTitle: 'Język aplikacji',
+        langSub: 'Automatycznie dopasowuje się do iPhone’a',
+        langAuto: 'Auto (iOS)',
+        predictions: 'Prognozy i parametry',
+        autoCalcTitle: 'Autoobliczanie z historii',
+        autoCalcSub: 'Uwzględniaj poprzednie cykle w prognozie',
+        autoCalcOnToast: 'Autoobliczanie włączone',
+        autoCalcOffToast: 'Tryb ręczny włączony',
+        cycleLenTitle: 'Długość cyklu',
+        cycleLenSub: 'Wartość bazowa (21–45 dni)',
+        periodLenTitle: 'Długość okresu',
+        periodLenSub: 'Średnia liczba dni (2–10 dni)',
+        data: 'Dane',
+        exportBtn: 'Eksportuj kopię zapasową (JSON)',
+        importBtn: 'Importuj z pliku (JSON)',
+        resetBtn: 'Zresetuj dane demo i wyczyść wpisy',
+        exportToast: 'Kopia zapasowa zapisana',
+        importToast: 'Dane przywrócone',
+        importErrToast: 'Nieprawidłowy format pliku',
+        resetAlertTitle: 'Wyczyścić wszystkie wpisy?',
+        resetAlertMsg: 'Wszystkie zaznaczone cykle, objawy i notatki zostaną usunięte z tego urządzenia.',
+        cancel: 'Anuluj',
+        confirmClear: 'Wyczyść',
+        clearedToast: 'Wszystkie wpisy wyczyszczone'
+      }
+    },
+
+    uk: {
+      appTitle: 'Цикл',
+      todayBtn: 'Сьогодні',
+      tabs: { today: 'Сьогодні', calendar: 'Календар', stats: 'Статистика', settings: 'Налаштування' },
+      pageTitles: { today: 'Цикл', calendar: 'Календар', stats: 'Статистика', settings: 'Налаштування' },
+      phases: { menstruation: 'Менструація', follicular: 'Фолікулярна', fertile: 'Фертильне вікно', luteal: 'Лютеїнова' },
+      ring: {
+        start: 'Почати',
+        noRecords: 'немає записів',
+        dayN: (d) => `День ${d}`,
+        ofDays: (t) => `із ${t} днів`,
+        menstruation: 'менструація',
+        inDays: (d) => `Через ${d} дн.`,
+        cycleDay: (d) => `День ${d} циклу`,
+        today: 'Сьогодні',
+        delayDays: (d) => `+${d} дн.`
+      },
+      forecast: {
+        emptyHeadline: 'Відміть початок місячних для розрахунку циклу',
+        emptyPill: 'Прогноз з’явиться автоматично',
+        periodDayHeadline: (d) => `Триває ${d}-й день місячних`,
+        lowFertility: 'Низька ймовірність зачаття',
+        ovuTodayHeadline: 'Очікувана овуляція сьогодні',
+        peakFertility: (d) => `Пік фертильності • До місячних ${d} дн.`,
+        ovuInHeadline: (d) => `Овуляція через ${d} дн.`,
+        fertileWindow: (d) => `Фертильне вікно • До місячних ${d} дн.`,
+        nextPeriodHeadline: (date) => `Прогноз місячних: ${date}`,
+        expectedToday: 'Очікується початок нового циклу',
+        forecastStartToday: 'Прогноз старту сьогодні',
+        delayHeadline: (date) => `Затримка відносно прогнозу (${date})`,
+        logOnStart: 'Відміть початок при появі'
+      },
+      actions: {
+        logPeriod: 'Відмітити місячні',
+        unlogPeriodToday: 'Зняти відмітку місячних за сьогодні',
+        unlogPeriod: 'Зняти місячні',
+        saved: 'Збережено',
+        periodLoggedToast: 'Місячні відмічено',
+        periodUnloggedToast: 'Відмітку знято',
+        dayLoggedToast: 'День відмічено',
+        todayToast: 'Сьогоднішня дата',
+        darkThemeToast: 'Темна тема',
+        lightThemeToast: 'Світла тема'
+      },
+      checkin: {
+        header: 'Чек-ін дня',
+        flow: 'Інтенсивність виділень',
+        flowShort: 'Виділення',
+        symptoms: 'Симптоми',
+        mood: 'Настрій',
+        intimacy: 'Інтим та лібідо',
+        meds: 'Препарати та вітаміни',
+        extras: 'Інтим та препарати',
+        note: 'Нотатка',
+        notePlaceholderToday: 'Додати нотатку за сьогодні...',
+        notePlaceholderCal: 'Нотатка до цього дня...'
+      },
+      flowOptions: { none: 'Немає', spotting: 'Мажучі', light: 'Легкі', medium: 'Середні', heavy: 'Рясні' },
+      symptomOptions: {
+        cramps: 'Тягне живіт', headache: 'Головний біль', fatigue: 'Втома', bloating: 'Здуття',
+        breasts: 'Чутливість грудей', lower_back: 'Поперек', nausea: 'Нудота', acne: 'Акне'
+      },
+      moodOptions: {
+        calm: 'Спокійний', happy: 'Радісний', sad: 'Сумний',
+        irritable: 'Дратівливість', anxious: 'Тривожність', swings: 'Перепади'
+      },
+      intimacyOptions: { protected: 'Захищений', unprotected: 'Незахищений', high_libido: 'Високе лібідо' },
+      medsOptions: { painkiller: 'Знеболювальне', vitamins: 'Вітаміни', iron_mag: 'Залізо / Магній' },
+      calendar: {
+        bulkIdle: 'Відмітити кілька днів поспіль',
+        bulkActive: 'Натискай на дні місяця для відмітки',
+        select: 'Обрати',
+        done: 'Готово',
+        dow: ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'],
+        months: ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'],
+        monthsGen: ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'],
+        monthsShort: ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'],
+        legPeriod: 'Місячні',
+        legForecast: 'Прогноз',
+        legOvulation: 'Овуляція та фертильність',
+        legNote: 'Запис'
+      },
+      stats: {
+        daysUnit: (n) => `${n} дн.`,
+        daysFull: (n) => `${n} днів`,
+        avgCycle: 'Середня довжина циклу',
+        avgPeriod: 'Тривалість місячних',
+        regRegular: 'Рівний',
+        regNormal: 'У нормі',
+        regIrregular: 'Плаваючий',
+        regBase: 'Базовий розрахунок',
+        regOne: '1 цикл в історії',
+        regSpread: (h) => `Розкид ±${h} дн.`,
+        historyTitle: 'Історія циклів',
+        cyclesCount: (n) => `${n} циклів`,
+        noHistory: 'Поки немає даних. Відмітьте дати менструації в календарі або на екрані «Сьогодні».',
+        currentCycle: (d) => `Поточний • ${d} дн.`,
+        topSymptoms: 'Часті симптоми',
+        recentCycles: 'За останні цикли',
+        noSymptoms: 'Відмічайте симптоми в чек-іні дня, щоб бачити статистику тут.',
+        timesPct: (c, p) => `${c} разів (${p}%)`
+      },
+      settings: {
+        appearance: 'Оформлення та мова',
+        light: 'Світла',
+        dark: 'Темна',
+        system: 'Системна',
+        langTitle: 'Мова інтерфейсу',
+        langSub: 'Автоматично підлаштовується під iPhone',
+        langAuto: 'Авто (iOS)',
+        predictions: 'Прогнози та параметри',
+        autoCalcTitle: 'Авторозрахунок за історією',
+        autoCalcSub: 'Враховувати минулі цикли для прогнозу',
+        autoCalcOnToast: 'Авторозрахунок увімкнено',
+        autoCalcOffToast: 'Ручний режим розрахунку',
+        cycleLenTitle: 'Довжина циклу',
+        cycleLenSub: 'Базове значення (21–45 дн.)',
+        periodLenTitle: 'Тривалість місячних',
+        periodLenSub: 'Середня кількість днів (2–10 дн.)',
+        data: 'Дані',
+        exportBtn: 'Експортувати резервну копію (JSON)',
+        importBtn: 'Імпортувати з файлу (JSON)',
+        resetBtn: 'Скинути демо-дані та очистити записи',
+        exportToast: 'Файл резервної копії збережено',
+        importToast: 'Дані відновлено',
+        importErrToast: 'Невірний формат файлу',
+        resetAlertTitle: 'Очистити всі записи?',
+        resetAlertMsg: 'Усі відмічені цикли, симптоми та нотатки будуть видалені з цього пристрою.',
+        cancel: 'Скасувати',
+        confirmClear: 'Очистити',
+        clearedToast: 'Усі записи очищено'
+      }
+    }
+  };
+
+  const FLOW_KEYS = [
+    { id: 'none', drops: 0 },
+    { id: 'spotting', drops: 1 },
+    { id: 'light', drops: 2 },
+    { id: 'medium', drops: 3 },
+    { id: 'heavy', drops: 4 }
+  ];
+  const SYMPTOM_KEYS = ['cramps', 'headache', 'fatigue', 'bloating', 'breasts', 'lower_back', 'nausea', 'acne'];
+  const MOOD_KEYS = ['calm', 'happy', 'sad', 'irritable', 'anxious', 'swings'];
+  const INTIMACY_KEYS = ['protected', 'unprotected', 'high_libido'];
+  const MEDS_KEYS = ['painkiller', 'vitamins', 'iron_mag'];
+
+  function detectSystemLang() {
+    const raw = (navigator.language || (navigator.languages && navigator.languages[0]) || 'ru').toLowerCase();
+    if (raw.startsWith('en')) return 'en';
+    if (raw.startsWith('pl')) return 'pl';
+    if (raw.startsWith('uk')) return 'uk';
+    return 'ru';
+  }
+
+  function getEffectiveLang() {
+    if (state.lang && state.lang !== 'system' && I18N[state.lang]) return state.lang;
+    return detectSystemLang();
+  }
+
+  function t() {
+    return I18N[getEffectiveLang()] || I18N.ru;
+  }
+
+  /* ==========================================================================
+     ДАТЫ (ЛОКАЛЬНОЕ ВРЕМЯ БЕЗ СДВИГА ЧАСОВОГО ПОЯСА)
+     ========================================================================== */
+  function toDateStr(date) {
+    const y = date.getFullYear();
+    const m = String(date.getMonth() + 1).padStart(2, '0');
+    const d = String(date.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function parseDateStr(str) {
+    const [y, m, d] = str.split('-').map(Number);
+    return new Date(y, m - 1, d, 12, 0, 0);
+  }
+
+  function addDays(dateStr, days) {
+    const d = parseDateStr(dateStr);
+    d.setDate(d.getDate() + days);
+    return toDateStr(d);
+  }
+
+  function diffDays(startStr, endStr) {
+    return Math.round((parseDateStr(endStr) - parseDateStr(startStr)) / 86400000);
+  }
+
+  function formatLocalizedLong(dateStr, withYear = false) {
+    const d = parseDateStr(dateStr);
+    const dict = t();
+    const lang = getEffectiveLang();
+    const monthWord = dict.calendar.monthsGen[d.getMonth()];
+    if (lang === 'en') {
+      return withYear ? `${monthWord} ${d.getDate()}, ${d.getFullYear()}` : `${monthWord} ${d.getDate()}`;
+    }
+    return withYear ? `${d.getDate()} ${monthWord} ${d.getFullYear()}` : `${d.getDate()} ${monthWord}`;
+  }
+
+  function formatLocalizedShort(dateStr) {
+    const d = parseDateStr(dateStr);
+    const dict = t();
+    const lang = getEffectiveLang();
+    const monthWord = dict.calendar.monthsShort[d.getMonth()];
+    return lang === 'en' ? `${monthWord} ${d.getDate()}` : `${d.getDate()} ${monthWord}`;
+  }
+
+  /* ==========================================================================
+     СОСТОЯНИЕ И ХРАНИЛИЩЕ
+     ========================================================================== */
+  const TODAY_STR = toDateStr(new Date());
+
+  let state = {
+    theme: 'system',
+    lang: 'system',
+    settings: {
+      autoCalc: true,
+      defaultCycleLength: 28,
+      defaultPeriodLength: 5
+    },
+    logs: {}
+  };
+
+  let ui = {
+    page: 'today',
+    calYear: new Date().getFullYear(),
+    calMonth: new Date().getMonth(),
+    selectedDate: TODAY_STR,
+    bulkSelect: false
+  };
+
+  function createDemoCycles() {
+    const logs = {};
+    const cycles = [
+      { start: addDays(TODAY_STR, -66), len: 5 },
+      { start: addDays(TODAY_STR, -38), len: 5 },
+      { start: addDays(TODAY_STR, -10), len: 5 }
+    ];
+
+    cycles.forEach((c, index) => {
+      for (let i = 0; i < c.len; i++) {
+        const d = addDays(c.start, i);
+        logs[d] = {
+          isPeriod: true,
+          flow: i === 0 ? 'medium' : (i === 1 || i === 2) ? 'heavy' : i === 3 ? 'light' : 'spotting',
+          symptoms: i === 0 ? ['cramps', 'fatigue'] : i === 1 ? ['cramps', 'lower_back'] : [],
+          mood: i === 0 ? 'irritable' : 'calm',
+          intimacy: [],
+          meds: i === 0 && index === 2 ? ['painkiller'] : [],
+          note: ''
+        };
+      }
+      const pmsDay = addDays(c.start, -2);
+      logs[pmsDay] = {
+        isPeriod: false,
+        flow: 'none',
+        symptoms: ['breasts', 'bloating'],
+        mood: 'anxious',
+        intimacy: [],
+        meds: ['iron_mag'],
+        note: ''
+      };
+    });
+
+    return logs;
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          state = {
+            theme: parsed.theme || 'system',
+            lang: parsed.lang || 'system',
+            settings: {
+              autoCalc: parsed.settings?.autoCalc !== undefined ? parsed.settings.autoCalc : true,
+              defaultCycleLength: parsed.settings?.defaultCycleLength || 28,
+              defaultPeriodLength: parsed.settings?.defaultPeriodLength || 5
+            },
+            logs: parsed.logs || {}
+          };
+          return;
+        }
+      }
+    } catch (err) {
+      console.error('Ошибка загрузки:', err);
+    }
+    state.logs = createDemoCycles();
+    saveState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (err) {
+      console.error('Ошибка сохранения:', err);
+    }
+  }
+
+  function getDayLog(dateStr) {
+    return state.logs[dateStr] || {
+      isPeriod: false,
+      flow: 'none',
+      symptoms: [],
+      mood: '',
+      intimacy: [],
+      meds: [],
+      note: ''
+    };
+  }
+
+  function patchDayLog(dateStr, patch) {
+    const prev = getDayLog(dateStr);
+    const next = { ...prev, ...patch };
+
+    if (patch.flow !== undefined) {
+      if (patch.flow !== 'none') next.isPeriod = true;
+      else if (patch.isPeriod === undefined) next.isPeriod = false;
+    }
+    if (patch.isPeriod === false && patch.flow === undefined) {
+      next.flow = 'none';
+    } else if (patch.isPeriod === true && next.flow === 'none') {
+      next.flow = 'medium';
+    }
+
+    const isEmpty = !next.isPeriod &&
+      (!next.flow || next.flow === 'none') &&
+      (!next.symptoms || next.symptoms.length === 0) &&
+      !next.mood &&
+      (!next.intimacy || next.intimacy.length === 0) &&
+      (!next.meds || next.meds.length === 0) &&
+      (!next.note || next.note.trim() === '');
+
+    if (isEmpty) delete state.logs[dateStr];
+    else state.logs[dateStr] = next;
+
+    saveState();
+  }
+
+  /* ==========================================================================
+     УПРАВЛЕНИЕ ТЕМОЙ (LIGHT / DARK / SYSTEM) И ПРОКРУТКОЙ HEADER
+     ========================================================================== */
+  function getEffectiveTheme() {
+    if (state.theme === 'light' || state.theme === 'dark') return state.theme;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  function applyTheme() {
+    const effective = getEffectiveTheme();
+    document.documentElement.setAttribute('data-theme', effective);
+
+    const meta = document.getElementById('metaThemeColor');
+    if (meta) meta.setAttribute('content', effective === 'dark' ? '#000000' : '#F2F2F7');
+
+    const iconSvg = effective === 'dark'
+      ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`
+      : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+
+    const btn = document.getElementById('themeToggleBtn');
+    const stickyBtn = document.getElementById('stickyThemeBtn');
+    if (btn) btn.innerHTML = iconSvg;
+    if (stickyBtn) stickyBtn.innerHTML = iconSvg;
+
+    document.querySelectorAll('#themeSegmentControl .ios-seg-option').forEach(opt => {
+      opt.classList.toggle('active', opt.dataset.themeVal === state.theme);
+    });
+  }
+
+  function toggleQuickTheme() {
+    state.theme = getEffectiveTheme() === 'dark' ? 'light' : 'dark';
+    saveState();
+    applyTheme();
+    showToast(state.theme === 'dark' ? t().actions.darkThemeToast : t().actions.lightThemeToast);
+  }
+
+  function setThemePreference(val) {
+    state.theme = val;
+    saveState();
+    applyTheme();
+  }
+
+  function setLanguagePreference(val) {
+    state.lang = val;
+    saveState();
+    applyLanguageStatic();
+    renderAll();
+  }
+
+  function toggleLangMenu(event) {
+    if (event) event.stopPropagation();
+    const wrap = document.getElementById('langMenuWrap');
+    if (wrap) wrap.classList.toggle('open');
+  }
+
+  function selectLangFromMenu(val) {
+    const wrap = document.getElementById('langMenuWrap');
+    if (wrap) wrap.classList.remove('open');
+    setLanguagePreference(val);
+  }
+
+  function updateLangMenuUI() {
+    const dict = t();
+    const names = {
+      system: dict.settings.langAuto,
+      ru: 'Русский',
+      en: 'English',
+      pl: 'Polski',
+      uk: 'Українська'
+    };
+    const triggerLbl = document.getElementById('langMenuCurrentLabel');
+    if (triggerLbl) triggerLbl.textContent = names[state.lang] || dict.settings.langAuto;
+
+    document.querySelectorAll('#langMenuPopover .ios-pulldown-item').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.langVal === state.lang);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    const wrap = document.getElementById('langMenuWrap');
+    if (wrap && !wrap.contains(e.target)) {
+      wrap.classList.remove('open');
+    }
+  });
+
+  window.addEventListener('languagechange', () => {
+    if (state.lang === 'system') {
+      applyLanguageStatic();
+      renderAll();
+    }
+  });
+
+  function applyLanguageStatic() {
+    const dict = t();
+    const effLang = getEffectiveLang();
+    document.documentElement.lang = effLang;
+    document.title = dict.appTitle;
+
+    document.getElementById('navTodayBtn').textContent = dict.todayBtn;
+    document.getElementById('tabLblToday').textContent = dict.tabs.today;
+    document.getElementById('tabLblCalendar').textContent = dict.tabs.calendar;
+    document.getElementById('tabLblStats').textContent = dict.tabs.stats;
+    document.getElementById('tabLblSettings').textContent = dict.tabs.settings;
+
+    const curPageTitle = dict.pageTitles[ui.page] || dict.appTitle;
+    document.getElementById('largePageTitle').textContent = curPageTitle;
+    document.getElementById('navCollapsedTitle').textContent = curPageTitle;
+
+    // Чек-ин заголовки
+    document.getElementById('lblDailyCheckin').textContent = dict.checkin.header;
+    document.getElementById('autoSaveBadge').textContent = dict.actions.saved;
+    document.getElementById('lblFlowTitle').textContent = dict.checkin.flow;
+    document.getElementById('lblSymptomsTitle').textContent = dict.checkin.symptoms;
+    document.getElementById('lblMoodTitle').textContent = dict.checkin.mood;
+    document.getElementById('lblIntimacyTitle').textContent = dict.checkin.intimacy;
+    document.getElementById('lblMedsTitle').textContent = dict.checkin.meds;
+    document.getElementById('lblNoteTitle').textContent = dict.checkin.note;
+    document.getElementById('todayNoteInput').placeholder = dict.checkin.notePlaceholderToday;
+
+    // Календарь
+    document.getElementById('calDowGrid').innerHTML = dict.calendar.dow.map(d => `<div>${d}</div>`).join('');
+    document.getElementById('legPeriod').textContent = dict.calendar.legPeriod;
+    document.getElementById('legForecast').textContent = dict.calendar.legForecast;
+    document.getElementById('legOvulation').textContent = dict.calendar.legOvulation;
+    document.getElementById('legNote').textContent = dict.calendar.legNote;
+
+    document.getElementById('lblCalFlow').textContent = dict.checkin.flowShort;
+    document.getElementById('lblCalSymptoms').textContent = dict.checkin.symptoms;
+    document.getElementById('lblCalMood').textContent = dict.checkin.mood;
+    document.getElementById('lblCalExtras').textContent = dict.checkin.extras;
+    document.getElementById('lblCalNote').textContent = dict.checkin.note;
+    document.getElementById('calNoteInput').placeholder = dict.checkin.notePlaceholderCal;
+
+    // Статистика
+    document.getElementById('lblStatAvgCycle').textContent = dict.stats.avgCycle;
+    document.getElementById('lblStatAvgPeriod').textContent = dict.stats.avgPeriod;
+    document.getElementById('lblCycleHistory').textContent = dict.stats.historyTitle;
+    document.getElementById('lblTopSymptoms').textContent = dict.stats.topSymptoms;
+    document.getElementById('lblRecentCycles').textContent = dict.stats.recentCycles;
+
+    // Настройки
+    document.getElementById('lblSetAppearance').textContent = dict.settings.appearance;
+    document.getElementById('segThemeLight').textContent = dict.settings.light;
+    document.getElementById('segThemeDark').textContent = dict.settings.dark;
+    document.getElementById('segThemeSystem').textContent = dict.settings.system;
+    document.getElementById('lblSetLangTitle').textContent = dict.settings.langTitle;
+    document.getElementById('lblSetLangSub').textContent = dict.settings.langSub;
+    document.getElementById('optLangSystem').textContent = dict.settings.langAuto;
+    updateLangMenuUI();
+
+    document.getElementById('lblSetPredictions').textContent = dict.settings.predictions;
+    document.getElementById('lblSetAutoCalcTitle').textContent = dict.settings.autoCalcTitle;
+    document.getElementById('lblSetAutoCalcSub').textContent = dict.settings.autoCalcSub;
+    document.getElementById('lblSetCycleLenTitle').textContent = dict.settings.cycleLenTitle;
+    document.getElementById('lblSetCycleLenSub').textContent = dict.settings.cycleLenSub;
+    document.getElementById('lblSetPeriodLenTitle').textContent = dict.settings.periodLenTitle;
+    document.getElementById('lblSetPeriodLenSub').textContent = dict.settings.periodLenSub;
+
+    document.getElementById('lblSetData').textContent = dict.settings.data;
+    document.getElementById('lblBtnExport').textContent = dict.settings.exportBtn;
+    document.getElementById('lblBtnImport').textContent = dict.settings.importBtn;
+    document.getElementById('lblBtnReset').textContent = dict.settings.resetBtn;
+
+    document.getElementById('iosAlertCancelBtn').textContent = dict.settings.cancel;
+    document.getElementById('iosAlertConfirmBtn').textContent = dict.settings.confirmClear;
+  }
+
+  if (window.matchMedia) {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {
+      if (state.theme === 'system') applyTheme();
+    });
+  }
+
+  window.addEventListener('scroll', () => {
+    const navbar = document.getElementById('iosNavbar');
+    if (window.scrollY > 24) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }, { passive: true });
+
+  /* ==========================================================================
+     МАТЕМАТИКА ЦИКЛА И ПРОГНОЗОВ APPLE HEALTH
+     ========================================================================== */
+  function analyzeCycleData() {
+    const dict = t();
+    const periodDates = Object.keys(state.logs)
+      .filter(d => state.logs[d]?.isPeriod)
+      .sort();
+
+    const episodes = [];
+    periodDates.forEach(d => {
+      if (episodes.length === 0) {
+        episodes.push({ start: d, end: d, days: [d] });
+      } else {
+        const last = episodes[episodes.length - 1];
+        if (diffDays(last.end, d) <= 2) {
+          last.end = d;
+          last.days.push(d);
+        } else {
+          episodes.push({ start: d, end: d, days: [d] });
+        }
+      }
+    });
+
+    const cycleLengths = [];
+    for (let i = 0; i < episodes.length - 1; i++) {
+      const len = diffDays(episodes[i].start, episodes[i + 1].start);
+      if (len >= 18 && len <= 48) cycleLengths.push(len);
+    }
+
+    const avgCycle = (state.settings.autoCalc && cycleLengths.length > 0)
+      ? Math.round(cycleLengths.reduce((a, b) => a + b, 0) / cycleLengths.length)
+      : state.settings.defaultCycleLength;
+
+    const avgPeriod = (state.settings.autoCalc && episodes.length > 0)
+      ? Math.round(episodes.reduce((a, b) => a + b.days.length, 0) / episodes.length)
+      : state.settings.defaultPeriodLength;
+
+    let regularityLabel = dict.stats.regRegular;
+    let regularitySub = dict.stats.regBase;
+    if (cycleLengths.length >= 2) {
+      const spread = Math.max(...cycleLengths) - Math.min(...cycleLengths);
+      const half = Math.ceil(spread / 2);
+      regularitySub = dict.stats.regSpread(half);
+      if (spread <= 3) regularityLabel = dict.stats.regRegular;
+      else if (spread <= 7) regularityLabel = dict.stats.regNormal;
+      else regularityLabel = dict.stats.regIrregular;
+    } else if (cycleLengths.length === 1) {
+      regularitySub = dict.stats.regOne;
+    }
+
+    const latestEp = episodes.length > 0 ? episodes[episodes.length - 1] : null;
+    const cycleStart = latestEp ? latestEp.start : TODAY_STR;
+    const currentDay = latestEp ? Math.max(diffDays(cycleStart, TODAY_STR) + 1, 1) : 1;
+
+    let nextPeriodStart = addDays(cycleStart, avgCycle);
+    while (diffDays(TODAY_STR, nextPeriodStart) < 0) {
+      nextPeriodStart = addDays(nextPeriodStart, avgCycle);
+    }
+
+    const forecastPeriods = new Set();
+    const fertileDays = new Set();
+    const ovulationDays = new Set();
+
+    for (let c = 0; c < 3; c++) {
+      const pStart = addDays(nextPeriodStart, c * avgCycle);
+      for (let d = 0; d < avgPeriod; d++) {
+        forecastPeriods.add(addDays(pStart, d));
+      }
+      const ovu = addDays(pStart, -14);
+      ovulationDays.add(ovu);
+      for (let f = -4; f <= 1; f++) {
+        const fd = addDays(ovu, f);
+        if (fd !== ovu) fertileDays.add(fd);
+      }
+    }
+
+    const currentOvu = addDays(nextPeriodStart, -14);
+    ovulationDays.add(currentOvu);
+    for (let f = -4; f <= 1; f++) {
+      const fd = addDays(currentOvu, f);
+      if (fd !== currentOvu) fertileDays.add(fd);
+    }
+
+    // Определение фазы
+    const todayLog = getDayLog(TODAY_STR);
+    let phase = { name: dict.phases.follicular, pillClass: 'pill-indigo' };
+    if (todayLog.isPeriod || (latestEp && currentDay <= avgPeriod)) {
+      phase = { name: dict.phases.menstruation, pillClass: 'pill-coral' };
+    } else if (ovulationDays.has(TODAY_STR) || fertileDays.has(TODAY_STR)) {
+      phase = { name: dict.phases.fertile, pillClass: 'pill-purple' };
+    } else if (diffDays(TODAY_STR, currentOvu) < 0) {
+      phase = { name: dict.phases.luteal, pillClass: 'pill-orange' };
+    }
+
+    const daysToNext = diffDays(TODAY_STR, nextPeriodStart);
+    const daysToOvu = diffDays(TODAY_STR, currentOvu);
+
+    return {
+      episodes,
+      cycleLengths,
+      avgCycle,
+      avgPeriod,
+      regularityLabel,
+      regularitySub,
+      latestEp,
+      currentDay,
+      nextPeriodStart,
+      daysToNext,
+      daysToOvu,
+      forecastPeriods,
+      fertileDays,
+      ovulationDays,
+      phase
+    };
+  }
+
+  /* ==========================================================================
+     ОТРИСОВКА СЕГМЕНТИРОВАННОГО КОЛЬЦА APPLE HEALTH
+     ========================================================================== */
+  function buildSvgArc(cx, cy, r, startDeg, endDeg) {
+    const rad = (deg) => ((deg - 90) * Math.PI) / 180;
+    const x1 = cx + r * Math.cos(rad(startDeg));
+    const y1 = cy + r * Math.sin(rad(startDeg));
+    const x2 = cx + r * Math.cos(rad(endDeg));
+    const y2 = cy + r * Math.sin(rad(endDeg));
+    const largeArc = endDeg - startDeg <= 180 ? '0' : '1';
+    return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`;
+  }
+
+  function renderHealthRing(data) {
+    const svg = document.getElementById('healthRingSvg');
+    const cx = 122;
+    const cy = 122;
+    const r = 100;
+    const total = Math.max(data.avgCycle, 21);
+
+    // 1. Базовый трек кольца
+    let markup = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--bg-fill)" stroke-width="18" />`;
+
+    // 2. Дуга менструации (первые avgPeriod дней)
+    const periodEndDeg = Math.min((data.avgPeriod / total) * 360, 140);
+    if (periodEndDeg > 4) {
+      markup += `<path d="${buildSvgArc(cx, cy, r, 2, periodEndDeg - 2)}" fill="none" stroke="var(--ios-coral)" stroke-width="18" stroke-linecap="round" />`;
+    }
+
+    // 3. Дуга фертильного окна (примерно с total - 18 по total - 13)
+    const fertStartDay = Math.max(data.avgPeriod + 1, total - 18);
+    const fertEndDay = Math.max(fertStartDay + 2, total - 13);
+    const fertStartDeg = (fertStartDay / total) * 360;
+    const fertEndDeg = (fertEndDay / total) * 360;
+    if (fertEndDeg > fertStartDeg + 4) {
+      markup += `<path d="${buildSvgArc(cx, cy, r, fertStartDeg, fertEndDeg)}" fill="none" stroke="var(--ios-purple)" stroke-width="18" stroke-linecap="round" opacity="0.85" />`;
+    }
+
+    // 4. Светящийся маркер текущего дня на окружности
+    if (data.latestEp) {
+      const clampedDay = Math.min(data.currentDay, total);
+      const markerDeg = ((clampedDay - 0.5) / total) * 360;
+      const rad = ((markerDeg - 90) * Math.PI) / 180;
+      const mx = cx + r * Math.cos(rad);
+      const my = cy + r * Math.sin(rad);
+
+      markup += `
+        <circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="12" fill="var(--bg-card)" />
+        <circle cx="${mx.toFixed(2)}" cy="${my.toFixed(2)}" r="7.5" fill="var(--label-primary)" />
+      `;
+    }
+
+    svg.innerHTML = markup;
+  }
+
+  /* ==========================================================================
+     РЕНДЕР ЭКРАНА 1: СЕГОДНЯ
+     ========================================================================== */
+  function renderTodayPage(data) {
+    const dict = t();
+    document.getElementById('largeDateSubtitle').textContent = formatLocalizedLong(TODAY_STR);
+    renderHealthRing(data);
+
+    const badge = document.getElementById('ringPhaseBadge');
+    badge.textContent = data.phase.name;
+    badge.className = `ring-status-tag ${data.phase.pillClass}`;
+
+    const bigNum = document.getElementById('ringCenterMain');
+    const subCap = document.getElementById('ringCenterSub');
+    const headline = document.getElementById('todayForecastHeadline');
+    const pills = document.getElementById('todayFertilityPills');
+    const todayLog = getDayLog(TODAY_STR);
+
+    if (!data.latestEp) {
+      bigNum.textContent = dict.ring.start;
+      subCap.textContent = dict.ring.noRecords;
+      headline.textContent = dict.forecast.emptyHeadline;
+      pills.innerHTML = `<span class="ios-pill-badge pill-indigo">${dict.forecast.emptyPill}</span>`;
+    } else if (todayLog.isPeriod) {
+      bigNum.textContent = dict.ring.dayN(data.currentDay);
+      subCap.textContent = dict.ring.menstruation;
+      headline.textContent = dict.forecast.periodDayHeadline(data.currentDay);
+      pills.innerHTML = `<span class="ios-pill-badge pill-coral">${dict.forecast.lowFertility}</span>`;
+    } else if (data.ovulationDays.has(TODAY_STR)) {
+      bigNum.textContent = dict.ring.dayN(data.currentDay);
+      subCap.textContent = dict.ring.ofDays(data.avgCycle);
+      headline.textContent = dict.forecast.ovuTodayHeadline;
+      pills.innerHTML = `<span class="ios-pill-badge pill-purple">${dict.forecast.peakFertility(data.daysToNext)}</span>`;
+    } else if (data.daysToOvu > 0 && data.daysToOvu <= 5) {
+      bigNum.textContent = dict.ring.dayN(data.currentDay);
+      subCap.textContent = dict.ring.ofDays(data.avgCycle);
+      headline.textContent = dict.forecast.ovuInHeadline(data.daysToOvu);
+      pills.innerHTML = `<span class="ios-pill-badge pill-purple">${dict.forecast.fertileWindow(data.daysToNext)}</span>`;
+    } else if (data.daysToNext > 0) {
+      bigNum.textContent = dict.ring.inDays(data.daysToNext);
+      subCap.textContent = dict.ring.cycleDay(data.currentDay);
+      headline.textContent = dict.forecast.nextPeriodHeadline(formatLocalizedLong(data.nextPeriodStart));
+      pills.innerHTML = `<span class="ios-pill-badge pill-indigo">${dict.forecast.lowFertility}</span>`;
+    } else if (data.daysToNext === 0) {
+      bigNum.textContent = dict.ring.today;
+      subCap.textContent = dict.ring.cycleDay(data.currentDay);
+      headline.textContent = dict.forecast.expectedToday;
+      pills.innerHTML = `<span class="ios-pill-badge pill-coral">${dict.forecast.forecastStartToday}</span>`;
+    } else {
+      bigNum.textContent = dict.ring.delayDays(Math.abs(data.daysToNext));
+      subCap.textContent = dict.ring.cycleDay(data.currentDay);
+      headline.textContent = dict.forecast.delayHeadline(formatLocalizedShort(data.nextPeriodStart));
+      pills.innerHTML = `<span class="ios-pill-badge pill-orange">${dict.forecast.logOnStart}</span>`;
+    }
+
+    const mainBtn = document.getElementById('mainPeriodToggleBtn');
+    if (todayLog.isPeriod) {
+      mainBtn.textContent = dict.actions.unlogPeriodToday;
+      mainBtn.className = 'ios-btn ios-btn-tinted';
+    } else {
+      mainBtn.textContent = dict.actions.logPeriod;
+      mainBtn.className = 'ios-btn ios-btn-coral';
+    }
+
+    renderFlowOptions('todayFlowList', TODAY_STR);
+    renderMultiOptions('todaySymptomsList', TODAY_STR, 'symptoms', SYMPTOM_KEYS, dict.symptomOptions, 'active-coral');
+    renderSingleOptions('todayMoodList', TODAY_STR, 'mood', MOOD_KEYS, dict.moodOptions, 'active-indigo');
+    renderMultiOptions('todayIntimacyList', TODAY_STR, 'intimacy', INTIMACY_KEYS, dict.intimacyOptions, 'active-purple');
+    renderMultiOptions('todayMedsList', TODAY_STR, 'meds', MEDS_KEYS, dict.medsOptions, 'active-green');
+
+    const noteEl = document.getElementById('todayNoteInput');
+    if (document.activeElement !== noteEl) {
+      noteEl.value = todayLog.note || '';
+    }
+  }
+
+  function renderDropsSvg(count) {
+    if (!count) return '';
+    let svgs = '';
+    for (let i = 0; i < count; i++) {
+      svgs += `<svg class="drop-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>`;
+    }
+    return `<span class="drops-row">${svgs}</span>`;
+  }
+
+  function renderFlowOptions(containerId, dateStr) {
+    const log = getDayLog(dateStr);
+    const dict = t();
+    const el = document.getElementById(containerId);
+    el.innerHTML = FLOW_KEYS.map(opt => {
+      const selected = (log.flow || 'none') === opt.id;
+      return `<button type="button" class="ios-chip ${selected ? 'active-coral' : ''}" onclick="setDayFlow('${dateStr}', '${opt.id}')">${renderDropsSvg(opt.drops)}<span>${dict.flowOptions[opt.id]}</span></button>`;
+    }).join('');
+  }
+
+  function renderMultiOptions(containerId, dateStr, field, keys, labelsMap, activeClass) {
+    const log = getDayLog(dateStr);
+    const arr = log[field] || [];
+    const el = document.getElementById(containerId);
+    el.innerHTML = keys.map(id => {
+      const selected = arr.includes(id);
+      return `<button type="button" class="ios-chip ${selected ? activeClass : ''}" onclick="toggleMultiOption('${dateStr}', '${field}', '${id}')">${labelsMap[id]}</button>`;
+    }).join('');
+  }
+
+  function renderSingleOptions(containerId, dateStr, field, keys, labelsMap, activeClass) {
+    const log = getDayLog(dateStr);
+    const el = document.getElementById(containerId);
+    el.innerHTML = keys.map(id => {
+      const selected = log[field] === id;
+      return `<button type="button" class="ios-chip ${selected ? activeClass : ''}" onclick="toggleSingleOption('${dateStr}', '${field}', '${id}')">${labelsMap[id]}</button>`;
+    }).join('');
+  }
+
+  /* ==========================================================================
+     ДЕЙСТВИЯ В ЧЕК-ИНЕ
+     ========================================================================== */
+  function toggleTodayPeriod() {
+    const log = getDayLog(TODAY_STR);
+    const dict = t();
+    if (log.isPeriod) {
+      patchDayLog(TODAY_STR, { isPeriod: false, flow: 'none' });
+      showToast(dict.actions.periodUnloggedToast);
+    } else {
+      patchDayLog(TODAY_STR, { isPeriod: true, flow: 'medium' });
+      showToast(dict.actions.periodLoggedToast);
+    }
+    renderAll();
+  }
+
+  function setDayFlow(dateStr, flowId) {
+    patchDayLog(dateStr, { flow: flowId });
+    document.getElementById('autoSaveBadge').textContent = t().actions.saved;
+    renderAll();
+  }
+
+  function toggleMultiOption(dateStr, field, val) {
+    const log = getDayLog(dateStr);
+    const set = new Set(log[field] || []);
+    if (set.has(val)) set.delete(val);
+    else set.add(val);
+    patchDayLog(dateStr, { [field]: Array.from(set) });
+    document.getElementById('autoSaveBadge').textContent = t().actions.saved;
+    renderAll();
+  }
+
+  function toggleSingleOption(dateStr, field, val) {
+    const log = getDayLog(dateStr);
+    patchDayLog(dateStr, { [field]: log[field] === val ? '' : val });
+    document.getElementById('autoSaveBadge').textContent = t().actions.saved;
+    renderAll();
+  }
+
+  function handleNoteChange(dateStr, val) {
+    patchDayLog(dateStr, { note: val });
+    document.getElementById('autoSaveBadge').textContent = t().actions.saved;
+  }
+
+  /* ==========================================================================
+     РЕНДЕР ЭКРАНА 2: КАЛЕНДАРЬ
+     ========================================================================== */
+  function renderCalendarPage(data) {
+    const dict = t();
+    document.getElementById('calMonthHeader').textContent = `${dict.calendar.months[ui.calMonth]} ${ui.calYear}`;
+
+    const banner = document.getElementById('bulkSelectBanner');
+    const bannerLbl = document.getElementById('bulkBannerLabel');
+    const bulkBtn = document.getElementById('bulkToggleBtn');
+    banner.classList.toggle('is-on', ui.bulkSelect);
+    bannerLbl.textContent = ui.bulkSelect ? dict.calendar.bulkActive : dict.calendar.bulkIdle;
+    bulkBtn.textContent = ui.bulkSelect ? dict.calendar.done : dict.calendar.select;
+
+    const firstDate = new Date(ui.calYear, ui.calMonth, 1);
+    const daysInMonth = new Date(ui.calYear, ui.calMonth + 1, 0).getDate();
+    let startOffset = firstDate.getDay() - 1;
+    if (startOffset < 0) startOffset = 6;
+
+    const grid = document.getElementById('calDaysGrid');
+    let html = '';
+
+    for (let i = 0; i < startOffset; i++) {
+      html += `<div class="cal-day empty"></div>`;
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dStr = `${ui.calYear}-${String(ui.calMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const log = getDayLog(dStr);
+      const classes = ['cal-day'];
+
+      if (dStr === TODAY_STR) classes.push('today');
+      if (dStr === ui.selectedDate && !ui.bulkSelect) classes.push('selected');
+
+      if (log.isPeriod) {
+        classes.push('logged-period');
+      } else if (data.forecastPeriods.has(dStr)) {
+        classes.push('forecast-period');
+      } else if (data.ovulationDays.has(dStr)) {
+        classes.push('ovulation');
+      } else if (data.fertileDays.has(dStr)) {
+        classes.push('fertile');
+      }
+
+      const hasExtra = (log.symptoms?.length > 0) || Boolean(log.mood) || (log.intimacy?.length > 0) || (log.meds?.length > 0) || Boolean(log.note?.trim());
+      const dotHtml = hasExtra ? `<span class="cal-log-dot"></span>` : '';
+
+      html += `<div class="${classes.join(' ')}" onclick="onCalDateClick('${dStr}')">${d}${dotHtml}</div>`;
+    }
+
+    grid.innerHTML = html;
+
+    // Редактор выбранной даты
+    const selLog = getDayLog(ui.selectedDate);
+    document.getElementById('calSelectedTitle').textContent = formatLocalizedLong(ui.selectedDate, true);
+
+    const periodBtn = document.getElementById('calDayPeriodBtn');
+    periodBtn.textContent = selLog.isPeriod ? dict.actions.unlogPeriod : dict.actions.logPeriod;
+
+    renderFlowOptions('calFlowList', ui.selectedDate);
+    renderMultiOptions('calSymptomsList', ui.selectedDate, 'symptoms', SYMPTOM_KEYS, dict.symptomOptions, 'active-coral');
+    renderSingleOptions('calMoodList', ui.selectedDate, 'mood', MOOD_KEYS, dict.moodOptions, 'active-indigo');
+
+    const extrasEl = document.getElementById('calExtrasList');
+    const intHtml = INTIMACY_KEYS.map(id => {
+      const active = (selLog.intimacy || []).includes(id);
+      return `<button type="button" class="ios-chip ${active ? 'active-purple' : ''}" onclick="toggleMultiOption('${ui.selectedDate}', 'intimacy', '${id}')">${dict.intimacyOptions[id]}</button>`;
+    }).join('');
+    const medHtml = MEDS_KEYS.map(id => {
+      const active = (selLog.meds || []).includes(id);
+      return `<button type="button" class="ios-chip ${active ? 'active-green' : ''}" onclick="toggleMultiOption('${ui.selectedDate}', 'meds', '${id}')">${dict.medsOptions[id]}</button>`;
+    }).join('');
+    extrasEl.innerHTML = intHtml + medHtml;
+
+    const calNote = document.getElementById('calNoteInput');
+    if (document.activeElement !== calNote) {
+      calNote.value = selLog.note || '';
+    }
+  }
+
+  function onCalDateClick(dateStr) {
+    if (ui.bulkSelect) {
+      const log = getDayLog(dateStr);
+      patchDayLog(dateStr, { isPeriod: !log.isPeriod });
+      ui.selectedDate = dateStr;
+      renderAll();
+      return;
+    }
+    ui.selectedDate = dateStr;
+    renderAll();
+  }
+
+  function toggleSelectedDayPeriod() {
+    const log = getDayLog(ui.selectedDate);
+    const dict = t();
+    patchDayLog(ui.selectedDate, { isPeriod: !log.isPeriod });
+    showToast(!log.isPeriod ? dict.actions.dayLoggedToast : dict.actions.periodUnloggedToast);
+    renderAll();
+  }
+
+  function toggleBulkSelect() {
+    ui.bulkSelect = !ui.bulkSelect;
+    renderAll();
+  }
+
+  function changeCalMonth(delta) {
+    ui.calMonth += delta;
+    if (ui.calMonth > 11) {
+      ui.calMonth = 0;
+      ui.calYear += 1;
+    } else if (ui.calMonth < 0) {
+      ui.calMonth = 11;
+      ui.calYear -= 1;
+    }
+    renderAll();
+  }
+
+  function jumpToToday() {
+    const now = new Date();
+    ui.calYear = now.getFullYear();
+    ui.calMonth = now.getMonth();
+    ui.selectedDate = TODAY_STR;
+    renderAll();
+    showToast(t().actions.todayToast);
+  }
+
+  /* ==========================================================================
+     РЕНДЕР ЭКРАНА 3: СТАТИСТИКА (APPLE HEALTH HISTORY)
+     ========================================================================== */
+  function renderStatsPage(data) {
+    const dict = t();
+    document.getElementById('statAvgCycle').textContent = dict.stats.daysUnit(data.avgCycle);
+    document.getElementById('statAvgPeriod').textContent = dict.stats.daysUnit(data.avgPeriod);
+    document.getElementById('statRegularity').textContent = data.regularityLabel;
+    document.getElementById('statRegularitySub').textContent = data.regularitySub;
+
+    const historyEl = document.getElementById('cycleHistoryContainer');
+    const reversed = [...data.episodes].reverse();
+    document.getElementById('statCycleCount').textContent = dict.stats.cyclesCount(reversed.length);
+
+    if (reversed.length === 0) {
+      historyEl.innerHTML = `<div class="grouped-row"><span class="row-subtitle">${dict.stats.noHistory}</span></div>`;
+    } else {
+      historyEl.innerHTML = reversed.map((ep, idx) => {
+        let lenText = '';
+        let barTotal = data.avgCycle;
+
+        if (idx > 0) {
+          const nextEp = reversed[idx - 1];
+          const len = diffDays(ep.start, nextEp.start);
+          lenText = dict.stats.daysFull(len);
+          barTotal = len;
+        } else {
+          const cur = Math.max(diffDays(ep.start, TODAY_STR) + 1, ep.days.length);
+          lenText = dict.stats.currentCycle(cur);
+          barTotal = Math.max(cur, data.avgCycle);
+        }
+
+        const fillPercent = Math.min(Math.round((ep.days.length / barTotal) * 100), 100);
+
+        return `
+          <div class="history-bar-row">
+            <div class="history-bar-meta">
+              <span class="history-dates">${formatLocalizedLong(ep.start)} — ${formatLocalizedShort(ep.end)}</span>
+              <span class="history-len">${lenText}</span>
+            </div>
+            <div class="history-track">
+              <div class="history-fill-coral" style="width: ${fillPercent}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Топ частых симптомов
+    const counts = {};
+    let totalSymptomDays = 0;
+
+    Object.values(state.logs).forEach(log => {
+      if (log.symptoms?.length) {
+        totalSymptomDays += 1;
+        log.symptoms.forEach(s => {
+          counts[s] = (counts[s] || 0) + 1;
+        });
+      }
+    });
+
+    const sortedSymptoms = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const symEl = document.getElementById('symptomsStatsContainer');
+
+    if (sortedSymptoms.length === 0) {
+      symEl.innerHTML = `<div class="grouped-row"><span class="row-subtitle">${dict.stats.noSymptoms}</span></div>`;
+    } else {
+      symEl.innerHTML = sortedSymptoms.slice(0, 6).map(([id, cnt]) => {
+        const name = dict.symptomOptions[id] || id;
+        const pct = Math.round((cnt / Math.max(totalSymptomDays, 1)) * 100);
+        return `
+          <div class="symptom-stat-row">
+            <div class="symptom-stat-top">
+              <span style="font-weight: 500;">${name}</span>
+              <span style="color: var(--label-secondary); font-weight: 600;">${dict.stats.timesPct(cnt, pct)}</span>
+            </div>
+            <div class="symptom-meter-bg">
+              <div class="symptom-meter-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+  }
+
+  /* ==========================================================================
+     РЕНДЕР ЭКРАНА 4: НАСТРОЙКИ
+     ========================================================================== */
+  function renderSettingsPage() {
+    document.getElementById('autoCalcSwitch').checked = Boolean(state.settings.autoCalc);
+    document.getElementById('setCycleVal').textContent = state.settings.defaultCycleLength;
+    document.getElementById('setPeriodVal').textContent = state.settings.defaultPeriodLength;
+    updateLangMenuUI();
+  }
+
+  function toggleAutoCalc(checked) {
+    state.settings.autoCalc = checked;
+    saveState();
+    renderAll();
+    showToast(checked ? t().settings.autoCalcOnToast : t().settings.autoCalcOffToast);
+  }
+
+  function adjustSetting(key, delta) {
+    const [min, max] = key === 'defaultCycleLength' ? [21, 45] : [2, 10];
+    const next = state.settings[key] + delta;
+    if (next >= min && next <= max) {
+      state.settings[key] = next;
+      saveState();
+      renderAll();
+    }
+  }
+
+  function exportDataJson() {
+    const dataStr = JSON.stringify(state, null, 2);
+    const blob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `cycle-health-backup-${TODAY_STR}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    showToast(t().settings.exportToast);
+  }
+
+  function importDataJson(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!parsed || typeof parsed !== 'object' || !parsed.logs) throw new Error('Invalid');
+        state = {
+          theme: parsed.theme || state.theme,
+          lang: parsed.lang || state.lang,
+          settings: {
+            autoCalc: parsed.settings?.autoCalc !== undefined ? parsed.settings.autoCalc : true,
+            defaultCycleLength: parsed.settings?.defaultCycleLength || 28,
+            defaultPeriodLength: parsed.settings?.defaultPeriodLength || 5
+          },
+          logs: parsed.logs
+        };
+        saveState();
+        applyTheme();
+        applyLanguageStatic();
+        renderAll();
+        showToast(t().settings.importToast);
+      } catch (err) {
+        showToast(t().settings.importErrToast);
+      }
+      event.target.value = '';
+    };
+    reader.readAsText(file);
+  }
+
+  function confirmClearAllData() {
+    const dict = t();
+    openIosAlert(
+      dict.settings.resetAlertTitle,
+      dict.settings.resetAlertMsg,
+      () => {
+        state = {
+          theme: state.theme,
+          lang: state.lang,
+          settings: { autoCalc: true, defaultCycleLength: 28, defaultPeriodLength: 5 },
+          logs: {}
+        };
+        saveState();
+        renderAll();
+        showToast(dict.settings.clearedToast);
+      }
+    );
+  }
+
+  /* ==========================================================================
+     НАВИГАЦИЯ, TOAST И НАТИВНЫЙ ALERT
+     ========================================================================== */
+  function navigateTo(pageKey) {
+    ui.page = pageKey;
+    document.querySelectorAll('.tab-page').forEach(p => p.classList.remove('active'));
+    document.getElementById(`page-${pageKey}`).classList.add('active');
+
+    document.querySelectorAll('.glass-tab-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.page === pageKey);
+    });
+
+    const dict = t();
+    const title = dict.pageTitles[pageKey] || dict.appTitle;
+    document.getElementById('largePageTitle').textContent = title;
+    document.getElementById('navCollapsedTitle').textContent = title;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderAll();
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('iosToast');
+    document.getElementById('iosToastText').textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  let alertAction = null;
+  function openIosAlert(title, msg, onConfirm) {
+    document.getElementById('iosAlertTitle').textContent = title;
+    document.getElementById('iosAlertMsg').textContent = msg;
+    alertAction = onConfirm;
+    document.getElementById('iosAlertBackdrop').classList.add('open');
+  }
+
+  function closeIosAlert() {
+    document.getElementById('iosAlertBackdrop').classList.remove('open');
+    alertAction = null;
+  }
+
+  document.getElementById('iosAlertConfirmBtn').addEventListener('click', () => {
+    if (alertAction) alertAction();
+    closeIosAlert();
+  });
+
+  function renderAll() {
+    const analytics = analyzeCycleData();
+    renderTodayPage(analytics);
+    renderCalendarPage(analytics);
+    renderStatsPage(analytics);
+    renderSettingsPage();
+
+    const now = new Date();
+    const isCurrentMonthAndDay = ui.calYear === now.getFullYear() &&
+      ui.calMonth === now.getMonth() &&
+      ui.selectedDate === TODAY_STR;
+    const todayBtn = document.getElementById('navTodayBtn');
+    if (todayBtn) {
+      todayBtn.classList.toggle('visible', ui.page === 'calendar' && !isCurrentMonthAndDay);
+    }
+  }
+
+  // Старт приложения
+  loadState();
+  applyTheme();
+  applyLanguageStatic();
+  renderAll();
+</script>
+</body>
+</html>
